@@ -1,7 +1,7 @@
 {
   "fileCount": 45,
-  "totalLines": 5088,
-  "zipBytes": 56109,
+  "totalLines": 5113,
+  "zipBytes": 56460,
   "files": [
     {
       "path": ".gitignore",
@@ -45,8 +45,8 @@
     },
     {
       "path": ".github/workflows/build-apk.yml",
-      "size": 1068,
-      "lines": 43
+      "size": 2231,
+      "lines": 68
     },
     {
       "path": "app/build.gradle.kts",
