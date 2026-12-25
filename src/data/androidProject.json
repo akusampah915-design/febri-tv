@@ -1,0 +1,212 @@
+{
+  "fileCount": 41,
+  "totalLines": 4963,
+  "zipBytes": 53926,
+  "files": [
+    {
+      "path": "README.md",
+      "size": 3105,
+      "lines": 50
+    },
+    {
+      "path": "build.gradle.kts",
+      "size": 170,
+      "lines": 5
+    },
+    {
+      "path": "gradle.properties",
+      "size": 136,
+      "lines": 4
+    },
+    {
+      "path": "settings.gradle.kts",
+      "size": 533,
+      "lines": 24
+    },
+    {
+      "path": ".github/workflows/build-apk.yml",
+      "size": 943,
+      "lines": 40
+    },
+    {
+      "path": "app/build.gradle.kts",
+      "size": 2322,
+      "lines": 86
+    },
+    {
+      "path": "app/proguard-rules.pro",
+      "size": 297,
+      "lines": 12
+    },
+    {
+      "path": "app/src/main/AndroidManifest.xml",
+      "size": 1392,
+      "lines": 35
+    },
+    {
+      "path": "app/src/main/java/com/febri/tv/FebriTvApp.kt",
+      "size": 891,
+      "lines": 30
+    },
+    {
+      "path": "app/src/main/java/com/febri/tv/MainActivity.kt",
+      "size": 13096,
+      "lines": 273
+    },
+    {
+      "path": "app/src/main/java/com/febri/tv/data/local/LocalStorage.kt",
+      "size": 11460,
+      "lines": 275
+    },
+    {
+      "path": "app/src/main/java/com/febri/tv/data/model/Models.kt",
+      "size": 1962,
+      "lines": 87
+    },
+    {
+      "path": "app/src/main/java/com/febri/tv/data/network/ConnectivityObserver.kt",
+      "size": 2044,
+      "lines": 58
+    },
+    {
+      "path": "app/src/main/java/com/febri/tv/data/network/NetworkClient.kt",
+      "size": 2777,
+      "lines": 75
+    },
+    {
+      "path": "app/src/main/java/com/febri/tv/data/parser/M3uParser.kt",
+      "size": 8038,
+      "lines": 201
+    },
+    {
+      "path": "app/src/main/java/com/febri/tv/data/parser/XmltvParser.kt",
+      "size": 6403,
+      "lines": 163
+    },
+    {
+      "path": "app/src/main/java/com/febri/tv/ui/components/BrandHeader.kt",
+      "size": 3205,
+      "lines": 87
+    },
+    {
+      "path": "app/src/main/java/com/febri/tv/ui/components/ChannelCard.kt",
+      "size": 8482,
+      "lines": 229
+    },
+    {
+      "path": "app/src/main/java/com/febri/tv/ui/components/PlaylistDialogs.kt",
+      "size": 7937,
+      "lines": 208
+    },
+    {
+      "path": "app/src/main/java/com/febri/tv/ui/navigation/Screen.kt",
+      "size": 701,
+      "lines": 19
+    },
+    {
+      "path": "app/src/main/java/com/febri/tv/ui/screens/CategoriesScreen.kt",
+      "size": 8424,
+      "lines": 192
+    },
+    {
+      "path": "app/src/main/java/com/febri/tv/ui/screens/FavoritesScreen.kt",
+      "size": 6422,
+      "lines": 158
+    },
+    {
+      "path": "app/src/main/java/com/febri/tv/ui/screens/HomeScreen.kt",
+      "size": 19109,
+      "lines": 441
+    },
+    {
+      "path": "app/src/main/java/com/febri/tv/ui/screens/PlayerScreen.kt",
+      "size": 31905,
+      "lines": 724
+    },
+    {
+      "path": "app/src/main/java/com/febri/tv/ui/screens/SettingsScreen.kt",
+      "size": 18004,
+      "lines": 445
+    },
+    {
+      "path": "app/src/main/java/com/febri/tv/ui/state/MainViewModel.kt",
+      "size": 27438,
+      "lines": 671
+    },
+    {
+      "path": "app/src/main/java/com/febri/tv/ui/theme/Color.kt",
+      "size": 661,
+      "lines": 22
+    },
+    {
+      "path": "app/src/main/java/com/febri/tv/ui/theme/Theme.kt",
+      "size": 2231,
+      "lines": 73
+    },
+    {
+      "path": "app/src/main/java/com/febri/tv/ui/theme/Type.kt",
+      "size": 1730,
+      "lines": 60
+    },
+    {
+      "path": "app/src/main/java/com/febri/tv/util/Formatters.kt",
+      "size": 2723,
+      "lines": 67
+    },
+    {
+      "path": "app/src/main/res/drawable/ic_febri_tv_logo.xml",
+      "size": 1088,
+      "lines": 24
+    },
+    {
+      "path": "app/src/main/res/drawable/ic_launcher_foreground.xml",
+      "size": 1012,
+      "lines": 23
+    },
+    {
+      "path": "app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml",
+      "size": 259,
+      "lines": 5
+    },
+    {
+      "path": "app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml",
+      "size": 259,
+      "lines": 5
+    },
+    {
+      "path": "app/src/main/res/values/colors.xml",
+      "size": 303,
+      "lines": 8
+    },
+    {
+      "path": "app/src/main/res/values/strings.xml",
+      "size": 309,
+      "lines": 8
+    },
+    {
+      "path": "app/src/main/res/values/themes.xml",
+      "size": 370,
+      "lines": 8
+    },
+    {
+      "path": "app/src/main/res/xml/backup_rules.xml",
+      "size": 184,
+      "lines": 5
+    },
+    {
+      "path": "app/src/main/res/xml/data_extraction_rules.xml",
+      "size": 388,
+      "lines": 11
+    },
+    {
+      "path": "gradle/libs.versions.toml",
+      "size": 2958,
+      "lines": 45
+    },
+    {
+      "path": "gradle/wrapper/gradle-wrapper.properties",
+      "size": 250,
+      "lines": 7
+    }
+  ]
+}
