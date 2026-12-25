@@ -1,8 +1,13 @@
 {
-  "fileCount": 41,
-  "totalLines": 4963,
-  "zipBytes": 53926,
+  "fileCount": 45,
+  "totalLines": 5088,
+  "zipBytes": 56109,
   "files": [
+    {
+      "path": ".gitignore",
+      "size": 126,
+      "lines": 12
+    },
     {
       "path": "README.md",
       "size": 3105,
@@ -19,14 +24,29 @@
       "lines": 4
     },
     {
+      "path": "gradlew",
+      "size": 1442,
+      "lines": 55
+    },
+    {
+      "path": "gradlew.bat",
+      "size": 1217,
+      "lines": 49
+    },
+    {
+      "path": "local.properties.example",
+      "size": 324,
+      "lines": 6
+    },
+    {
       "path": "settings.gradle.kts",
       "size": 533,
       "lines": 24
     },
     {
       "path": ".github/workflows/build-apk.yml",
-      "size": 943,
-      "lines": 40
+      "size": 1068,
+      "lines": 43
     },
     {
       "path": "app/build.gradle.kts",

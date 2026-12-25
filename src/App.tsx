@@ -342,7 +342,7 @@ export default function App() {
             <p className="text-sm leading-relaxed text-neutral-400">
               Push isi folder <span className="font-mono text-white">android/</span>{' '}
               ke GitHub. Workflow{' '}
-              <span className="font-mono text-neutral-200">build-apk.yml</span>{' '}
+              <span className="font-mono text-neutral-200">android.yml</span>{' '}
               otomatis membangun Debug APK di tab Actions.
             </p>
           </div>

@@ -1,0 +1,6 @@
+# Salin file ini menjadi local.properties (jangan di-commit ke Git)
+# Sesuaikan dengan lokasi Android SDK di komputer Anda:
+# Windows: sdk.dir=C\:\\Users\\NamaUser\\AppData\\Local\\Android\\Sdk
+# macOS:   sdk.dir=/Users/NamaUser/Library/Android/sdk
+# Linux:   sdk.dir=/home/NamaUser/Android/Sdk
+sdk.dir=/path/to/Android/Sdk
