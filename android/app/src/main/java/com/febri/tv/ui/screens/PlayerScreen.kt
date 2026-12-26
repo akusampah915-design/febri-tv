@@ -381,7 +381,7 @@ fun PlayerScreen(
             }
 
             // Overlay kontrol
-            AnimatedVisibility(
+            androidx.compose.animation.AnimatedVisibility(
                 visible = showControls,
                 enter = fadeIn(),
                 exit = fadeOut(),
