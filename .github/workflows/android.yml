@@ -43,6 +43,7 @@ jobs:
 
           echo "Using Android SDK: $SDK_ROOT"
           echo "Using sdkmanager: $SDKMANAGER"
+          java -version
 
           set +o pipefail
           yes | "$SDKMANAGER" --sdk_root="$SDK_ROOT" --licenses > /dev/null 2>&1 || true
@@ -56,6 +57,10 @@ jobs:
             "$SDKMANAGER" --sdk_root="$SDK_ROOT" $MISSING
           else
             echo "Android API 34 & build-tools 34.0.0 already installed."
+          fi
+
+          if [ ! -f android/local.properties ]; then
+            echo "sdk.dir=$SDK_ROOT" > android/local.properties
           fi
 
       - name: Set up Gradle 8.7

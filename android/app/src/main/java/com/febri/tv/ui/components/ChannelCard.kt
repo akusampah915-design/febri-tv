@@ -31,7 +31,9 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import coil.compose.AsyncImagePainter
 import coil.compose.SubcomposeAsyncImage
+import coil.compose.SubcomposeAsyncImageContent
 import com.febri.tv.data.model.Channel
 import com.febri.tv.data.model.EpgNowNext
 import com.febri.tv.util.Formatters
@@ -55,22 +57,26 @@ fun ChannelLogoBox(
                 contentScale = ContentScale.Fit,
                 modifier = Modifier
                     .matchParentSize()
-                    .padding(6.dp),
-                error = {
-                    Text(
-                        text = Formatters.channelInitials(name),
-                        style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                        color = MaterialTheme.colorScheme.primary
-                    )
-                },
-                loading = {
-                    Text(
-                        text = Formatters.channelInitials(name),
-                        style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
+                    .padding(6.dp)
+            ) {
+                when (painter.state) {
+                    is AsyncImagePainter.State.Success -> SubcomposeAsyncImageContent()
+                    is AsyncImagePainter.State.Error -> {
+                        Text(
+                            text = Formatters.channelInitials(name),
+                            style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                            color = MaterialTheme.colorScheme.primary
+                        )
+                    }
+                    else -> {
+                        Text(
+                            text = Formatters.channelInitials(name),
+                            style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
                 }
-            )
+            }
         } else {
             Text(
                 text = Formatters.channelInitials(name),

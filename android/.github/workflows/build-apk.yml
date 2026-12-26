@@ -41,6 +41,10 @@ jobs:
           fi
           echo "$(dirname "$SDKMANAGER")" >> "$GITHUB_PATH"
 
+          echo "Using Android SDK: $SDK_ROOT"
+          echo "Using sdkmanager: $SDKMANAGER"
+          java -version
+
           set +o pipefail
           yes | "$SDKMANAGER" --sdk_root="$SDK_ROOT" --licenses > /dev/null 2>&1 || true
           set -o pipefail
@@ -50,6 +54,10 @@ jobs:
           [ ! -d "$SDK_ROOT/build-tools/34.0.0" ] && MISSING="$MISSING build-tools;34.0.0"
           if [ -n "$MISSING" ]; then
             "$SDKMANAGER" --sdk_root="$SDK_ROOT" $MISSING
+          fi
+
+          if [ ! -f local.properties ]; then
+            echo "sdk.dir=$SDK_ROOT" > local.properties
           fi
 
       - name: Setup Gradle 8.7

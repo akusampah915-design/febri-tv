@@ -90,6 +90,7 @@ import androidx.media3.common.MediaItem
 import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
 import androidx.media3.common.util.UnstableApi
+import androidx.media3.datasource.DefaultDataSource
 import androidx.media3.datasource.okhttp.OkHttpDataSource
 import androidx.media3.exoplayer.DefaultLoadControl
 import androidx.media3.exoplayer.ExoPlayer
@@ -152,8 +153,9 @@ fun PlayerScreen(
 
     // Konfigurasi ExoPlayer dengan OkHttpDataSource & buffer adaptif untuk hemat RAM
     val exoPlayer = remember(lowBufferMode) {
-        val dataSourceFactory = OkHttpDataSource.Factory(NetworkClient.okHttpClient)
+        val okHttpDataSourceFactory = OkHttpDataSource.Factory(NetworkClient.okHttpClient)
             .setUserAgent(NetworkClient.DEFAULT_USER_AGENT)
+        val dataSourceFactory = DefaultDataSource.Factory(context, okHttpDataSourceFactory)
         val mediaSourceFactory = DefaultMediaSourceFactory(dataSourceFactory)
         val loadControl = if (lowBufferMode) {
             DefaultLoadControl.Builder()

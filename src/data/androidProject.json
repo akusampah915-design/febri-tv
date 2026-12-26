@@ -1,7 +1,7 @@
 {
-  "fileCount": 45,
-  "totalLines": 5113,
-  "zipBytes": 56460,
+  "fileCount": 55,
+  "totalLines": 5136,
+  "zipBytes": 67036,
   "files": [
     {
       "path": ".gitignore",
@@ -20,13 +20,13 @@
     },
     {
       "path": "gradle.properties",
-      "size": 136,
-      "lines": 4
+      "size": 191,
+      "lines": 5
     },
     {
       "path": "gradlew",
-      "size": 1442,
-      "lines": 55
+      "size": 1482,
+      "lines": 56
     },
     {
       "path": "gradlew.bat",
@@ -45,13 +45,13 @@
     },
     {
       "path": ".github/workflows/build-apk.yml",
-      "size": 2231,
-      "lines": 68
+      "size": 2464,
+      "lines": 76
     },
     {
       "path": "app/build.gradle.kts",
-      "size": 2322,
-      "lines": 86
+      "size": 2427,
+      "lines": 89
     },
     {
       "path": "app/proguard-rules.pro",
@@ -110,8 +110,8 @@
     },
     {
       "path": "app/src/main/java/com/febri/tv/ui/components/ChannelCard.kt",
-      "size": 8482,
-      "lines": 229
+      "size": 8809,
+      "lines": 235
     },
     {
       "path": "app/src/main/java/com/febri/tv/ui/components/PlaylistDialogs.kt",
@@ -140,8 +140,8 @@
     },
     {
       "path": "app/src/main/java/com/febri/tv/ui/screens/PlayerScreen.kt",
-      "size": 31905,
-      "lines": 724
+      "size": 32055,
+      "lines": 726
     },
     {
       "path": "app/src/main/java/com/febri/tv/ui/screens/SettingsScreen.kt",
@@ -194,6 +194,56 @@
       "lines": 5
     },
     {
+      "path": "app/src/main/res/mipmap-hdpi/ic_launcher.png",
+      "size": 543,
+      "lines": 0
+    },
+    {
+      "path": "app/src/main/res/mipmap-hdpi/ic_launcher_round.png",
+      "size": 606,
+      "lines": 0
+    },
+    {
+      "path": "app/src/main/res/mipmap-mdpi/ic_launcher.png",
+      "size": 358,
+      "lines": 0
+    },
+    {
+      "path": "app/src/main/res/mipmap-mdpi/ic_launcher_round.png",
+      "size": 437,
+      "lines": 0
+    },
+    {
+      "path": "app/src/main/res/mipmap-xhdpi/ic_launcher.png",
+      "size": 612,
+      "lines": 0
+    },
+    {
+      "path": "app/src/main/res/mipmap-xhdpi/ic_launcher_round.png",
+      "size": 751,
+      "lines": 0
+    },
+    {
+      "path": "app/src/main/res/mipmap-xxhdpi/ic_launcher.png",
+      "size": 929,
+      "lines": 0
+    },
+    {
+      "path": "app/src/main/res/mipmap-xxhdpi/ic_launcher_round.png",
+      "size": 1184,
+      "lines": 0
+    },
+    {
+      "path": "app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+      "size": 1299,
+      "lines": 0
+    },
+    {
+      "path": "app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png",
+      "size": 1648,
+      "lines": 0
+    },
+    {
       "path": "app/src/main/res/values/colors.xml",
       "size": 303,
       "lines": 8
@@ -220,8 +270,8 @@
     },
     {
       "path": "gradle/libs.versions.toml",
-      "size": 2958,
-      "lines": 45
+      "size": 3084,
+      "lines": 47
     },
     {
       "path": "gradle/wrapper/gradle-wrapper.properties",
