@@ -251,7 +251,7 @@ private fun FebriTvRoot(vm: MainViewModel = viewModel()) {
                 }
             }
 
-            // Animasi pembuka FEBRI TV merah-putih halus saat aplikasi pertama dibuka
+            // Animasi pembuka Yana TV merah-putih halus saat aplikasi pertama dibuka
             androidx.compose.animation.AnimatedVisibility(
                 visible = showSplashIntro,
                 exit = fadeOut(animationSpec = tween(durationMillis = 500)),

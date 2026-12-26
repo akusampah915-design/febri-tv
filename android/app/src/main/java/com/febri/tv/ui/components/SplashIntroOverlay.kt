@@ -43,8 +43,8 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 /**
- * Animasi pembuka saat aplikasi FEBRI TV dibuka:
- * teks "FEBRI TV" dengan perpaduan transisi warna merah-putih dan gerak masuk yang halus.
+ * Animasi pembuka saat aplikasi Yana TV dibuka:
+ * teks "Yana TV" dengan perpaduan transisi warna merah-putih dan gerak masuk yang halus.
  * Mengetuk layar akan langsung melewati intro.
  */
 @Composable
@@ -134,7 +134,7 @@ fun SplashIntroOverlay(
                 }
         ) {
             Text(
-                text = "FEBRI TV",
+                text = "Yana TV",
                 style = TextStyle(
                     brush = redWhiteBrush,
                     fontSize = 40.sp,

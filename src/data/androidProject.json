@@ -1,11 +1,11 @@
 {
   "fileCount": 62,
   "totalLines": 6042,
-  "zipBytes": 547223,
+  "zipBytes": 492055,
   "files": [
     {
       "path": ".github/workflows/build-apk.yml",
-      "size": 2464,
+      "size": 2462,
       "lines": 76
     },
     {
@@ -15,7 +15,7 @@
     },
     {
       "path": "README.md",
-      "size": 3105,
+      "size": 3251,
       "lines": 50
     },
     {
@@ -40,7 +40,7 @@
     },
     {
       "path": "app/src/main/java/com/febri/tv/MainActivity.kt",
-      "size": 13787,
+      "size": 13786,
       "lines": 287
     },
     {
@@ -50,7 +50,7 @@
     },
     {
       "path": "app/src/main/java/com/febri/tv/data/model/Models.kt",
-      "size": 1962,
+      "size": 1963,
       "lines": 87
     },
     {
@@ -60,7 +60,7 @@
     },
     {
       "path": "app/src/main/java/com/febri/tv/data/network/NetworkClient.kt",
-      "size": 2777,
+      "size": 2776,
       "lines": 75
     },
     {
@@ -80,7 +80,7 @@
     },
     {
       "path": "app/src/main/java/com/febri/tv/ui/components/BrandHeader.kt",
-      "size": 3909,
+      "size": 3906,
       "lines": 110
     },
     {
@@ -95,12 +95,12 @@
     },
     {
       "path": "app/src/main/java/com/febri/tv/ui/components/RedWhiteSweepText.kt",
-      "size": 4842,
+      "size": 4858,
       "lines": 134
     },
     {
       "path": "app/src/main/java/com/febri/tv/ui/components/SplashIntroOverlay.kt",
-      "size": 5760,
+      "size": 5757,
       "lines": 161
     },
     {
@@ -120,17 +120,17 @@
     },
     {
       "path": "app/src/main/java/com/febri/tv/ui/screens/HomeScreen.kt",
-      "size": 19109,
+      "size": 19108,
       "lines": 441
     },
     {
       "path": "app/src/main/java/com/febri/tv/ui/screens/PlayerScreen.kt",
-      "size": 55365,
+      "size": 55332,
       "lines": 1218
     },
     {
       "path": "app/src/main/java/com/febri/tv/ui/screens/SettingsScreen.kt",
-      "size": 18004,
+      "size": 18001,
       "lines": 445
     },
     {
@@ -140,12 +140,12 @@
     },
     {
       "path": "app/src/main/java/com/febri/tv/ui/theme/Color.kt",
-      "size": 661,
+      "size": 645,
       "lines": 22
     },
     {
       "path": "app/src/main/java/com/febri/tv/ui/theme/Theme.kt",
-      "size": 2231,
+      "size": 2218,
       "lines": 73
     },
     {
@@ -159,33 +159,33 @@
       "lines": 67
     },
     {
-      "path": "app/src/main/res/drawable/ic_febri_tv_logo.xml",
+      "path": "app/src/main/res/drawable/ic_yana_tv_logo.xml",
       "size": 1088,
       "lines": 24
     },
     {
       "path": "app/src/main/res/drawable-hdpi/ic_launcher_foreground.png",
-      "size": 23073,
+      "size": 17841,
       "lines": 0
     },
     {
       "path": "app/src/main/res/drawable-mdpi/ic_launcher_foreground.png",
-      "size": 12116,
+      "size": 9100,
       "lines": 0
     },
     {
       "path": "app/src/main/res/drawable-xhdpi/ic_launcher_foreground.png",
-      "size": 36404,
+      "size": 29626,
       "lines": 0
     },
     {
       "path": "app/src/main/res/drawable-xxhdpi/ic_launcher_foreground.png",
-      "size": 68013,
+      "size": 65017,
       "lines": 0
     },
     {
       "path": "app/src/main/res/drawable-xxxhdpi/ic_launcher_foreground.png",
-      "size": 106985,
+      "size": 116537,
       "lines": 0
     },
     {
@@ -200,62 +200,62 @@
     },
     {
       "path": "app/src/main/res/mipmap-hdpi/ic_launcher.png",
-      "size": 11996,
+      "size": 13934,
       "lines": 0
     },
     {
       "path": "app/src/main/res/mipmap-hdpi/ic_launcher_round.png",
-      "size": 9874,
+      "size": 6473,
       "lines": 0
     },
     {
       "path": "app/src/main/res/mipmap-mdpi/ic_launcher.png",
-      "size": 6156,
+      "size": 10688,
       "lines": 0
     },
     {
       "path": "app/src/main/res/mipmap-mdpi/ic_launcher_round.png",
-      "size": 5201,
+      "size": 3580,
       "lines": 0
     },
     {
       "path": "app/src/main/res/mipmap-xhdpi/ic_launcher.png",
-      "size": 18960,
+      "size": 18253,
       "lines": 0
     },
     {
       "path": "app/src/main/res/mipmap-xhdpi/ic_launcher_round.png",
-      "size": 15829,
+      "size": 10147,
       "lines": 0
     },
     {
       "path": "app/src/main/res/mipmap-xxhdpi/ic_launcher.png",
-      "size": 35931,
+      "size": 29437,
       "lines": 0
     },
     {
       "path": "app/src/main/res/mipmap-xxhdpi/ic_launcher_round.png",
-      "size": 29740,
+      "size": 19582,
       "lines": 0
     },
     {
       "path": "app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
-      "size": 55596,
+      "size": 45348,
       "lines": 0
     },
     {
       "path": "app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png",
-      "size": 46389,
+      "size": 31861,
       "lines": 0
     },
     {
       "path": "app/src/main/res/values/colors.xml",
-      "size": 303,
+      "size": 295,
       "lines": 8
     },
     {
       "path": "app/src/main/res/values/strings.xml",
-      "size": 309,
+      "size": 308,
       "lines": 8
     },
     {
@@ -295,12 +295,12 @@
     },
     {
       "path": "gradlew",
-      "size": 1482,
+      "size": 1481,
       "lines": 56
     },
     {
       "path": "gradlew.bat",
-      "size": 1217,
+      "size": 1216,
       "lines": 49
     },
     {
@@ -310,7 +310,7 @@
     },
     {
       "path": "settings.gradle.kts",
-      "size": 533,
+      "size": 532,
       "lines": 24
     }
   ]

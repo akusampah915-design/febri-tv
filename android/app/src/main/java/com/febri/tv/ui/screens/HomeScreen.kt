@@ -406,7 +406,7 @@ private fun EmptyPlaylistCard(
             Spacer(modifier = Modifier.height(8.dp))
 
             Text(
-                text = "FEBRI TV tidak menyertakan channel palsu atau demo. Tambahkan playlist M3U/M3U8 milik Anda dari URL atau file lokal Android.",
+                text = "Yana TV tidak menyertakan channel palsu atau demo. Tambahkan playlist M3U/M3U8 milik Anda dari URL atau file lokal Android.",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center

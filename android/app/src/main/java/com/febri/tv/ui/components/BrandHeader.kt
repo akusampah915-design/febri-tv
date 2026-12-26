@@ -62,15 +62,15 @@ fun BrandHeader(
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Image(
-                painter = painterResource(id = R.drawable.ic_febri_tv_logo),
-                contentDescription = "Logo FEBRI TV",
+                painter = painterResource(id = R.drawable.ic_yana_tv_logo),
+                contentDescription = "Logo Yana TV",
                 modifier = Modifier
                     .size(36.dp)
                     .clip(RoundedCornerShape(10.dp))
             )
             Spacer(modifier = Modifier.width(10.dp))
             RedWhiteSweepText(
-                text = "FEBRI TV",
+                text = "Yana TV",
                 fontSize = 20.sp,
                 fontWeight = FontWeight.ExtraBold,
                 letterSpacing = 0.9.sp,

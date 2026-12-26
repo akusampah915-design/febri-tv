@@ -30,14 +30,14 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 
 /**
- * Teks "FEBRI TV" bernuansa merah-putih dengan animasi kilau menyapu halus
- * dari huruf "F" hingga huruf "V", lalu mengulang kembali dari "F".
+ * Teks "Yana TV" bernuansa merah-putih dengan animasi kilau menyapu halus
+ * dari huruf awal ("Y") hingga huruf akhir ("V"), lalu mengulang kembali dari awal.
  * Animasi otomatis berhenti saat layar tidak aktif agar ringan di perangkat seperti vivo Y18.
  */
 @Composable
 fun RedWhiteSweepText(
     modifier: Modifier = Modifier,
-    text: String = "FEBRI TV",
+    text: String = "Yana TV",
     fontSize: TextUnit = 20.sp,
     fontWeight: FontWeight = FontWeight.ExtraBold,
     fontStyle: FontStyle = FontStyle.Normal,
@@ -67,7 +67,7 @@ fun RedWhiteSweepText(
     var textHeightPx by remember { mutableFloatStateOf(0f) }
 
     val progress = if (isResumed) {
-        val transition = rememberInfiniteTransition(label = "febri_red_white_sweep")
+        val transition = rememberInfiniteTransition(label = "yana_red_white_sweep")
         val animated by transition.animateFloat(
             initialValue = 0f,
             targetValue = 1f,
@@ -75,7 +75,7 @@ fun RedWhiteSweepText(
                 animation = tween(durationMillis = durationMillis, easing = LinearEasing),
                 repeatMode = RepeatMode.Restart
             ),
-            label = "febri_sweep_progress"
+            label = "yana_sweep_progress"
         )
         animated
     } else {
@@ -86,7 +86,7 @@ fun RedWhiteSweepText(
     val safeH = textHeightPx.coerceAtLeast(36f)
     val bandWidth = safeW * 0.55f
 
-    // Menyapu dari sebelum huruf "F" hingga melewati huruf "V", lalu mengulang dari "F"
+    // Menyapu dari sebelum huruf awal hingga melewati huruf akhir, lalu mengulang dari awal
     val brush = if (isResumed) {
         val startX = -bandWidth + progress * (safeW + bandWidth * 2f)
         Brush.linearGradient(

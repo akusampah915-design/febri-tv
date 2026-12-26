@@ -235,11 +235,11 @@ fun SettingsScreen(
             }
         }
 
-        // Tentang FEBRI TV
+        // Tentang Yana TV
         item(key = "about_section") {
-            SettingsSection(title = "Tentang FEBRI TV") {
+            SettingsSection(title = "Tentang Yana TV") {
                 Text(
-                    text = "FEBRI TV adalah pemutar siaran televisi langsung berbasis Kotlin, Jetpack Compose, dan AndroidX Media3 ExoPlayer. Semua playlist, favorit, dan riwayat disimpan lokal di perangkat Anda tanpa dikirim ke server pihak ketiga.",
+                    text = "Yana TV adalah pemutar siaran televisi langsung berbasis Kotlin, Jetpack Compose, dan AndroidX Media3 ExoPlayer. Semua playlist, favorit, dan riwayat disimpan lokal di perangkat Anda tanpa dikirim ke server pihak ketiga.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )

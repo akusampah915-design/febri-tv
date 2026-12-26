@@ -123,7 +123,7 @@ import com.febri.tv.data.network.SubtitleTranslator
 import com.febri.tv.ui.components.ChannelCard
 import com.febri.tv.ui.components.RedWhiteSweepText
 import com.febri.tv.ui.theme.FebriError
-import com.febri.tv.ui.theme.FebriPurple
+import com.febri.tv.ui.theme.YanaRed
 import com.febri.tv.util.Formatters
 import kotlinx.coroutines.delay
 
@@ -510,10 +510,10 @@ fun PlayerScreen(
                 modifier = Modifier.fillMaxSize()
             )
 
-            // Watermark teks halus merah-putih menyapu F -> V di kiri atas (tidak menghalangi sentuhan/kontrol)
+            // Watermark teks halus merah-putih menyapu Y -> V di kiri atas (tidak menghalangi sentuhan/kontrol)
             if (!showControls && errorMessage == null) {
                 RedWhiteSweepText(
-                    text = "FEBRI TV",
+                    text = "Yana TV",
                     fontSize = 12.sp,
                     fontStyle = FontStyle.Italic,
                     fontWeight = FontWeight.SemiBold,
@@ -585,7 +585,7 @@ fun PlayerScreen(
                     contentAlignment = Alignment.Center
                 ) {
                     CircularProgressIndicator(
-                        color = FebriPurple,
+                        color = YanaRed,
                         strokeWidth = 3.dp,
                         modifier = Modifier.size(44.dp)
                     )
@@ -683,7 +683,7 @@ fun PlayerScreen(
                             Icon(
                                 imageVector = Icons.Rounded.HighQuality,
                                 contentDescription = "Kualitas video & ukuran layar",
-                                tint = if (selectedQualityId != VideoQualityOption.AUTO.id) FebriPurple else Color.White
+                                tint = if (selectedQualityId != VideoQualityOption.AUTO.id) YanaRed else Color.White
                             )
                         }
                         IconButton(onClick = { autoSubtitleEnabled = !autoSubtitleEnabled }) {
@@ -698,14 +698,14 @@ fun PlayerScreen(
                                 } else {
                                     "Nyalakan Subtitle Otomatis (ID)"
                                 },
-                                tint = if (autoSubtitleEnabled) FebriPurple else Color.White
+                                tint = if (autoSubtitleEnabled) YanaRed else Color.White
                             )
                         }
                         IconButton(onClick = { onToggleFavorite(channel.id) }) {
                             Icon(
                                 imageVector = if (isFavorite) Icons.Rounded.Favorite else Icons.Rounded.FavoriteBorder,
                                 contentDescription = "Favorit",
-                                tint = if (isFavorite) FebriPurple else Color.White
+                                tint = if (isFavorite) YanaRed else Color.White
                             )
                         }
                         IconButton(onClick = { showChannelSheet = true }) {
@@ -748,7 +748,7 @@ fun PlayerScreen(
                             modifier = Modifier
                                 .size(58.dp)
                                 .clip(CircleShape)
-                                .background(FebriPurple)
+                                .background(YanaRed)
                         ) {
                             Icon(
                                 imageVector = if (isPlaying) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
@@ -794,8 +794,8 @@ fun PlayerScreen(
                                 volumeLevel = it
                             },
                             colors = SliderDefaults.colors(
-                                thumbColor = FebriPurple,
-                                activeTrackColor = FebriPurple,
+                                thumbColor = YanaRed,
+                                activeTrackColor = YanaRed,
                                 inactiveTrackColor = Color.White.copy(alpha = 0.3f)
                             ),
                             modifier = Modifier.weight(1f)

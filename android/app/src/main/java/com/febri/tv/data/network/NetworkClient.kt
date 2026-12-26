@@ -11,7 +11,7 @@ import java.util.concurrent.TimeUnit
 object NetworkClient {
 
     private const val MAX_PLAYLIST_BYTES = 20L * 1024L * 1024L // 20 MB batas aman RAM
-    const val DEFAULT_USER_AGENT = "FEBRI-TV/1.0 (Android)"
+    const val DEFAULT_USER_AGENT = "Yana-TV/1.0 (Android)"
 
     val okHttpClient: OkHttpClient by lazy {
         OkHttpClient.Builder()

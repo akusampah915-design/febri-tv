@@ -9,11 +9,11 @@ import androidx.compose.ui.graphics.Color
 import com.febri.tv.data.model.AppThemeMode
 
 private val DarkPalette = darkColorScheme(
-    primary = FebriPurple,
+    primary = YanaRed,
     onPrimary = FebriWhite,
-    primaryContainer = FebriPurpleContainer,
-    onPrimaryContainer = Color(0xFFE9D5FF),
-    secondary = FebriPurpleLight,
+    primaryContainer = YanaRedContainer,
+    onPrimaryContainer = Color(0xFFFEE2E2),
+    secondary = YanaRedLight,
     onSecondary = FebriWhite,
     background = FebriBlack,
     onBackground = FebriWhite,
@@ -30,26 +30,26 @@ private val DarkPalette = darkColorScheme(
 
 private val AmoledPalette = DarkPalette.copy(
     background = FebriPureBlack,
-    surface = Color(0xFF0A0A0F),
-    surfaceVariant = Color(0xFF14141E),
-    outline = Color(0xFF232333)
+    surface = Color(0xFF0B0809),
+    surfaceVariant = Color(0xFF161012),
+    outline = Color(0xFF2A1E21)
 )
 
 private val LightFallbackPalette = lightColorScheme(
-    primary = FebriPurpleDark,
+    primary = YanaRedDark,
     onPrimary = FebriWhite,
-    primaryContainer = Color(0xFFEDE9FE),
-    onPrimaryContainer = Color(0xFF2E1065),
-    secondary = FebriPurple,
+    primaryContainer = Color(0xFFFEE2E2),
+    onPrimaryContainer = Color(0xFF7F1D1D),
+    secondary = YanaRed,
     onSecondary = FebriWhite,
-    background = Color(0xFFF7F7FB),
-    onBackground = Color(0xFF12121A),
+    background = Color(0xFFFAFAFA),
+    onBackground = Color(0xFF141012),
     surface = FebriWhite,
-    onSurface = Color(0xFF12121A),
-    surfaceVariant = Color(0xFFEDEDF5),
-    onSurfaceVariant = Color(0xFF4B4B63),
-    outline = Color(0xFFD6D6E5),
-    error = FebriError,
+    onSurface = Color(0xFF141012),
+    surfaceVariant = Color(0xFFF4EFEF),
+    onSurfaceVariant = Color(0xFF57484B),
+    outline = Color(0xFFE2D5D7),
+    error = Color(0xFFB91C1C),
     onError = FebriWhite
 )
 

@@ -6,7 +6,7 @@ enum class PlaylistSourceType {
 }
 
 enum class AppThemeMode(val label: String) {
-    DARK("Hitam & Ungu"),
+    DARK("Hitam & Merah"),
     AMOLED("Hitam Pekat (AMOLED)"),
     SYSTEM("Ikuti Sistem")
 }

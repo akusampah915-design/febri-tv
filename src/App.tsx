@@ -25,7 +25,7 @@ function classifyFile(path: string): FilterTab {
   return 'resource';
 }
 
-function FebriLogoMark() {
+function YanaLogoMark() {
   return (
     <svg
       width="32"
@@ -35,18 +35,18 @@ function FebriLogoMark() {
       aria-hidden="true"
       className="shrink-0"
     >
-      <rect x="4" y="4" width="40" height="40" rx="10" fill="#171426" />
+      <rect x="4" y="4" width="40" height="40" rx="10" fill="#1A0D0F" />
       <rect
         x="9"
         y="14"
         width="30"
         height="21"
         rx="4"
-        stroke="#8B5CF6"
+        stroke="#DC2626"
         strokeWidth="2.8"
       />
       <path d="M21 19.5L30 24.5L21 29.5V19.5Z" fill="#FFFFFF" />
-      <rect x="18" y="38" width="12" height="2.4" rx="1.2" fill="#A855F7" />
+      <rect x="18" y="38" width="12" height="2.4" rx="1.2" fill="#EF4444" />
     </svg>
   );
 }
@@ -89,16 +89,16 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#09090D] text-white">
+    <div className="min-h-screen flex flex-col bg-[#0B090A] text-white">
       <header className="w-full border-b border-white/10">
         <div className="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between gap-8">
           <a
             href="#top"
             className="flex items-center gap-2.5 whitespace-nowrap shrink-0"
           >
-            <FebriLogoMark />
+            <YanaLogoMark />
             <span className="font-display text-lg font-bold tracking-tight text-white">
-              FEBRI <span className="text-[#A855F7]">TV</span>
+              Yana <span className="text-[#EF4444]">TV</span>
             </span>
           </a>
 
@@ -124,9 +124,9 @@ export default function App() {
           </nav>
 
           <a
-            href="/febri-tv-android.zip"
-            download="febri-tv-android.zip"
-            className="px-4 py-2 text-xs font-medium text-white bg-[#7C3AED] hover:bg-[#8B5CF6] rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0"
+            href="/yana-tv-android.zip"
+            download="yana-tv-android.zip"
+            className="px-4 py-2 text-xs font-medium text-white bg-[#DC2626] hover:bg-[#EF4444] rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0"
           >
             Unduh Proyek (.zip)
           </a>
@@ -138,34 +138,35 @@ export default function App() {
         className="flex-1 w-full max-w-5xl mx-auto px-6 py-14 md:py-20"
       >
         <section className="max-w-3xl mb-14">
-          <p className="text-xs text-[#A855F7] tracking-wide mb-4">
+          <p className="text-xs text-[#EF4444] tracking-wide mb-4">
             com.febri.tv · Kotlin · Jetpack Compose · AndroidX Media3 ExoPlayer
           </p>
 
           <h1 className="text-[clamp(2.1rem,4vw,3.25rem)] leading-[1.1] font-bold tracking-tight text-white mb-5 text-balance">
-            Proyek Android native FEBRI TV siap dibangun menjadi APK
+            Proyek Android native Yana TV siap dibangun menjadi APK
           </h1>
 
           <p className="text-base leading-relaxed text-neutral-300 max-w-[65ch] mb-8">
             Seluruh source code Android native telah dibuat di folder{' '}
             <span className="font-mono text-white">android/</span> lengkap
             dengan parser M3U/M3U8, XMLTV EPG, penyimpanan lokal, pemutar
-            Media3 ExoPlayer, dan konfigurasi Gradle. Karena lingkungan pratinjau
-            ini berjalan di Node.js tanpa JDK/Android SDK, APK perlu dibangun di
-            Android Studio atau melalui GitHub Actions yang sudah disertakan.
+            Media3 ExoPlayer, tema merah-putih, dan konfigurasi Gradle. Karena
+            lingkungan pratinjau ini berjalan di Node.js tanpa JDK/Android SDK,
+            APK perlu dibangun di Android Studio atau melalui GitHub Actions
+            yang sudah disertakan.
           </p>
 
           <div className="flex flex-wrap items-center gap-3">
             <a
-              href="/febri-tv-android.zip"
-              download="febri-tv-android.zip"
-              className="px-5 py-2.5 text-sm font-medium text-white bg-[#7C3AED] hover:bg-[#8B5CF6] rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0"
+              href="/yana-tv-android.zip"
+              download="yana-tv-android.zip"
+              className="px-5 py-2.5 text-sm font-medium text-white bg-[#DC2626] hover:bg-[#EF4444] rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0"
             >
               Unduh Proyek Android ({formatBytes(projectData.zipBytes)})
             </a>
             <a
               href="#struktur"
-              className="px-5 py-2.5 text-sm font-medium text-neutral-200 border border-white/15 hover:border-[#8B5CF6]/70 rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0"
+              className="px-5 py-2.5 text-sm font-medium text-neutral-200 border border-white/15 hover:border-[#EF4444]/70 rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0"
             >
               Lihat {projectData.fileCount} File
             </a>
@@ -234,7 +235,7 @@ export default function App() {
                 03. Beranda, Kategori, Favorit &amp; Riwayat
               </h3>
               <p className="text-sm leading-relaxed text-neutral-400">
-                Navigasi bawah 4 tab dengan tema hitam-ungu-putih, pencarian
+                Navigasi bawah 4 tab dengan tema hitam-merah-putih, pencarian
                 channel, kategori dinamis dari group-title, serta penyimpanan
                 lokal favorit, riwayat, dan channel terakhir tanpa data palsu.
               </p>
@@ -246,8 +247,8 @@ export default function App() {
               <p className="text-sm leading-relaxed text-neutral-400">
                 Parser XMLTV streaming hemat RAM yang mencocokkan jadwal lewat
                 tvg-id tanpa mengarang acara. Pengaturan mencakup tema
-                (Hitam-Ungu, AMOLED, Sistem), manajemen playlist, EPG, dan opsi
-                pemutar.
+                (Hitam &amp; Merah, AMOLED, Sistem), manajemen playlist, EPG, dan
+                opsi pemutar.
               </p>
             </div>
           </div>
@@ -274,8 +275,8 @@ export default function App() {
                   onClick={() => setFilter(key)}
                   className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer ${
                     filter === key
-                      ? 'bg-[#7C3AED] text-white'
-                      : 'bg-[#12121A] text-neutral-300 hover:text-white border border-white/10'
+                      ? 'bg-[#DC2626] text-white'
+                      : 'bg-[#141012] text-neutral-300 hover:text-white border border-white/10'
                   }`}
                 >
                   {label}
@@ -289,10 +290,10 @@ export default function App() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Cari nama file, misalnya M3uParser atau PlayerScreen..."
-            className="w-full px-4 py-2.5 mb-4 text-sm text-white placeholder-neutral-500 bg-[#12121A] border border-white/10 rounded-lg focus:outline-none focus:border-[#8B5CF6]"
+            className="w-full px-4 py-2.5 mb-4 text-sm text-white placeholder-neutral-500 bg-[#141012] border border-white/10 rounded-lg focus:outline-none focus:border-[#EF4444]"
           />
 
-          <div className="border border-white/10 rounded-lg bg-[#12121A] overflow-hidden">
+          <div className="border border-white/10 rounded-lg bg-[#141012] overflow-hidden">
             <div className="max-h-96 overflow-y-auto divide-y divide-white/5">
               {filteredFiles.map((file) => (
                 <div
@@ -351,7 +352,7 @@ export default function App() {
             <h3 className="text-sm font-semibold text-white mb-2">
               03. Gradle CLI
             </h3>
-            <div className="flex items-center justify-between gap-2 px-3 py-2 bg-[#12121A] border border-white/10 rounded-lg">
+            <div className="flex items-center justify-between gap-2 px-3 py-2 bg-[#141012] border border-white/10 rounded-lg">
               <code className="font-mono text-xs text-neutral-200 truncate">
                 {GRADLE_CMD}
               </code>
@@ -369,7 +370,7 @@ export default function App() {
 
       <footer className="w-full border-t border-white/10">
         <div className="max-w-5xl mx-auto px-6 py-5 flex flex-wrap items-center justify-between gap-4 text-xs text-neutral-500">
-          <span>FEBRI TV · com.febri.tv</span>
+          <span>Yana TV · com.febri.tv</span>
           <span>app/build/outputs/apk/debug/app-debug.apk</span>
         </div>
       </footer>
