@@ -4,6 +4,7 @@ import android.app.Activity
 import android.content.Context
 import android.content.pm.ActivityInfo
 import android.media.AudioManager
+import android.view.View
 import android.view.WindowManager
 import androidx.activity.compose.BackHandler
 import androidx.annotation.OptIn
@@ -32,6 +33,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.List
+import androidx.compose.material.icons.rounded.ClosedCaption
+import androidx.compose.material.icons.rounded.ClosedCaptionOff
 import androidx.compose.material.icons.rounded.Favorite
 import androidx.compose.material.icons.rounded.FavoriteBorder
 import androidx.compose.material.icons.rounded.Fullscreen
@@ -55,6 +58,7 @@ import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
@@ -66,6 +70,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -94,6 +99,8 @@ import androidx.media3.common.C
 import androidx.media3.common.MediaItem
 import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
+import androidx.media3.common.Tracks
+import androidx.media3.common.text.CueGroup
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.datasource.DefaultDataSource
 import androidx.media3.datasource.okhttp.OkHttpDataSource
@@ -105,6 +112,7 @@ import androidx.media3.ui.PlayerView
 import com.febri.tv.data.model.Channel
 import com.febri.tv.data.model.EpgNowNext
 import com.febri.tv.data.network.NetworkClient
+import com.febri.tv.data.network.SubtitleTranslator
 import com.febri.tv.ui.components.ChannelCard
 import com.febri.tv.ui.theme.FebriError
 import com.febri.tv.ui.theme.FebriPurple
@@ -156,6 +164,15 @@ fun PlayerScreen(
     var retryCounter by remember { mutableIntStateOf(0) }
     val latestIsConnected by rememberUpdatedState(isConnected)
 
+    // State subtitle otomatis (Bahasa Indonesia) — audio asli siaran tidak diubah
+    var autoSubtitleEnabled by rememberSaveable { mutableStateOf(false) }
+    var hasTextTrack by remember { mutableStateOf(false) }
+    var tracksEvaluated by remember { mutableStateOf(false) }
+    var activeTextLanguage by remember { mutableStateOf<String?>(null) }
+    var rawCueText by remember { mutableStateOf("") }
+    var translatedSubtitleText by remember { mutableStateOf("") }
+    var subtitleStatus by remember { mutableStateOf<String?>(null) }
+
     // Konfigurasi ExoPlayer dengan OkHttpDataSource & buffer adaptif untuk hemat RAM
     val exoPlayer = remember(lowBufferMode) {
         val okHttpDataSourceFactory = OkHttpDataSource.Factory(NetworkClient.okHttpClient)
@@ -204,6 +221,41 @@ fun PlayerScreen(
                 isBuffering = false
                 errorMessage = mapPlaybackError(error, latestIsConnected)
             }
+
+            override fun onTracksChanged(tracks: Tracks) {
+                var foundTextTrack = false
+                var selectedLang: String? = null
+                var fallbackLang: String? = null
+
+                for (group in tracks.groups) {
+                    if (group.type == C.TRACK_TYPE_TEXT) {
+                        for (i in 0 until group.length) {
+                            if (group.isTrackSupported(i)) {
+                                foundTextTrack = true
+                                val lang = group.getTrackFormat(i).language
+                                if (fallbackLang == null && !lang.isNullOrBlank()) {
+                                    fallbackLang = lang
+                                }
+                                if (group.isTrackSelected(i)) {
+                                    selectedLang = lang
+                                }
+                            }
+                        }
+                    }
+                }
+
+                hasTextTrack = foundTextTrack
+                activeTextLanguage = selectedLang ?: fallbackLang
+                tracksEvaluated = true
+            }
+
+            override fun onCues(cueGroup: CueGroup) {
+                val combined = cueGroup.cues
+                    .mapNotNull { it.text?.toString()?.trim() }
+                    .filter { it.isNotEmpty() }
+                    .joinToString("\n")
+                rawCueText = combined
+            }
         }
         exoPlayer.addListener(listener)
         onDispose {
@@ -212,10 +264,78 @@ fun PlayerScreen(
         }
     }
 
+    // Aktif/nonaktifkan pembacaan track subtitle Media3 tanpa mengubah audio asli
+    LaunchedEffect(exoPlayer, autoSubtitleEnabled) {
+        val builder = exoPlayer.trackSelectionParameters.buildUpon()
+            .setTrackTypeDisabled(C.TRACK_TYPE_TEXT, !autoSubtitleEnabled)
+        if (autoSubtitleEnabled) {
+            builder.setPreferredTextLanguages("id", "in", "en")
+        }
+        exoPlayer.trackSelectionParameters = builder.build()
+        if (!autoSubtitleEnabled) {
+            rawCueText = ""
+            translatedSubtitleText = ""
+            subtitleStatus = null
+        }
+    }
+
+    // Terjemahkan cue subtitle aktif ke Bahasa Indonesia secara otomatis
+    LaunchedEffect(
+        autoSubtitleEnabled,
+        rawCueText,
+        activeTextLanguage,
+        isConnected,
+        hasTextTrack,
+        tracksEvaluated
+    ) {
+        if (!autoSubtitleEnabled) {
+            translatedSubtitleText = ""
+            subtitleStatus = null
+            return@LaunchedEffect
+        }
+
+        if (rawCueText.isBlank()) {
+            translatedSubtitleText = ""
+            subtitleStatus = when {
+                !tracksEvaluated -> "Memeriksa track subtitle..."
+                !hasTextTrack -> "Stream ini tidak memiliki track subtitle/CC bawaan"
+                else -> null
+            }
+            return@LaunchedEffect
+        }
+
+        if (SubtitleTranslator.isIndonesianLanguageCode(activeTextLanguage)) {
+            translatedSubtitleText = rawCueText
+            subtitleStatus = null
+            return@LaunchedEffect
+        }
+
+        if (!isConnected) {
+            translatedSubtitleText = rawCueText
+            subtitleStatus = "Offline · menampilkan teks asli"
+            return@LaunchedEffect
+        }
+
+        val result = SubtitleTranslator.translateToIndonesian(rawCueText, activeTextLanguage)
+        result.onSuccess { translated ->
+            translatedSubtitleText = translated
+            subtitleStatus = null
+        }.onFailure {
+            translatedSubtitleText = rawCueText
+            subtitleStatus = "Terjemahan sementara gagal · teks asli"
+        }
+    }
+
     // Muat stream channel yang dipilih pengguna
     LaunchedEffect(channel.streamUrl, retryCounter) {
         errorMessage = null
         isBuffering = true
+        hasTextTrack = false
+        tracksEvaluated = false
+        activeTextLanguage = null
+        rawCueText = ""
+        translatedSubtitleText = ""
+        subtitleStatus = null
         val mediaItem = MediaItem.fromUri(channel.streamUrl)
         exoPlayer.setMediaItem(mediaItem)
         exoPlayer.prepare()
@@ -323,12 +443,17 @@ fun PlayerScreen(
                     PlayerView(ctx).apply {
                         useController = false
                         resizeMode = AspectRatioFrameLayout.RESIZE_MODE_FIT
+                        subtitleView?.visibility = View.GONE
                         player = exoPlayer
                     }
                 },
                 update = { view ->
                     if (view.player !== exoPlayer) {
                         view.player = exoPlayer
+                    }
+                    // Sembunyikan subtitle bawaan agar tidak tumpang tindih dengan overlay terjemahan ID
+                    if (view.subtitleView?.visibility != View.GONE) {
+                        view.subtitleView?.visibility = View.GONE
                     }
                 },
                 modifier = Modifier.fillMaxSize()
@@ -354,6 +479,53 @@ fun PlayerScreen(
                         .align(Alignment.TopStart)
                         .padding(start = 16.dp, top = 14.dp)
                 )
+            }
+
+            // Overlay subtitle terjemahan Bahasa Indonesia di bagian bawah (tidak menghalangi sentuhan)
+            if (autoSubtitleEnabled && errorMessage == null) {
+                val showSubtitleText = translatedSubtitleText.isNotBlank()
+                val showSubtitleNote = !showSubtitleText && !isBuffering && subtitleStatus != null
+                if (showSubtitleText || showSubtitleNote) {
+                    Column(
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        modifier = Modifier
+                            .align(Alignment.BottomCenter)
+                            .fillMaxWidth()
+                            .padding(
+                                start = 18.dp,
+                                end = 18.dp,
+                                bottom = if (showControls) 56.dp else 14.dp
+                            )
+                    ) {
+                        if (showSubtitleText) {
+                            Text(
+                                text = translatedSubtitleText,
+                                color = Color.White,
+                                fontSize = if (isFullscreen || isLandscape) 15.sp else 13.sp,
+                                fontWeight = FontWeight.Medium,
+                                textAlign = TextAlign.Center,
+                                lineHeight = if (isFullscreen || isLandscape) 20.sp else 17.sp,
+                                modifier = Modifier
+                                    .clip(RoundedCornerShape(8.dp))
+                                    .background(Color.Black.copy(alpha = 0.72f))
+                                    .padding(horizontal = 12.dp, vertical = 6.dp)
+                            )
+                        }
+                        if (subtitleStatus != null) {
+                            Text(
+                                text = subtitleStatus.orEmpty(),
+                                color = Color.White.copy(alpha = 0.85f),
+                                fontSize = 11.sp,
+                                textAlign = TextAlign.Center,
+                                modifier = Modifier
+                                    .padding(top = if (showSubtitleText) 4.dp else 0.dp)
+                                    .clip(RoundedCornerShape(6.dp))
+                                    .background(Color.Black.copy(alpha = 0.62f))
+                                    .padding(horizontal = 10.dp, vertical = 4.dp)
+                            )
+                        }
+                    }
+                }
             }
 
             // Loading indicator
@@ -455,6 +627,21 @@ fun PlayerScreen(
                                 style = MaterialTheme.typography.labelSmall,
                                 color = Color.White.copy(alpha = 0.75f),
                                 maxLines = 1
+                            )
+                        }
+                        IconButton(onClick = { autoSubtitleEnabled = !autoSubtitleEnabled }) {
+                            Icon(
+                                imageVector = if (autoSubtitleEnabled) {
+                                    Icons.Rounded.ClosedCaption
+                                } else {
+                                    Icons.Rounded.ClosedCaptionOff
+                                },
+                                contentDescription = if (autoSubtitleEnabled) {
+                                    "Matikan Subtitle Otomatis (ID)"
+                                } else {
+                                    "Nyalakan Subtitle Otomatis (ID)"
+                                },
+                                tint = if (autoSubtitleEnabled) FebriPurple else Color.White
                             )
                         }
                         IconButton(onClick = { onToggleFavorite(channel.id) }) {
@@ -658,6 +845,69 @@ fun PlayerScreen(
                                 )
                             }
                         }
+                    }
+                }
+
+                // Kontrol Subtitle Otomatis (ID) — audio asli siaran tetap diputar apa adanya
+                Surface(
+                    shape = RoundedCornerShape(14.dp),
+                    color = MaterialTheme.colorScheme.surface,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable { autoSubtitleEnabled = !autoSubtitleEnabled }
+                ) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 14.dp, vertical = 10.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Icon(
+                            imageVector = if (autoSubtitleEnabled) {
+                                Icons.Rounded.ClosedCaption
+                            } else {
+                                Icons.Rounded.ClosedCaptionOff
+                            },
+                            contentDescription = null,
+                            tint = if (autoSubtitleEnabled) {
+                                MaterialTheme.colorScheme.primary
+                            } else {
+                                MaterialTheme.colorScheme.onSurfaceVariant
+                            }
+                        )
+                        Spacer(modifier = Modifier.width(10.dp))
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = "Subtitle Otomatis (ID)",
+                                style = MaterialTheme.typography.titleSmall,
+                                color = MaterialTheme.colorScheme.onSurface
+                            )
+                            val subDesc = when {
+                                !autoSubtitleEnabled -> "Audio asli tetap diputar · ketuk untuk aktifkan"
+                                !tracksEvaluated -> "Memeriksa track subtitle pada stream..."
+                                !hasTextTrack -> "Stream ini tidak menyediakan track subtitle/CC bawaan"
+                                SubtitleTranslator.isIndonesianLanguageCode(activeTextLanguage) ->
+                                    "Subtitle Bahasa Indonesia bawaan aktif"
+                                else -> "Menerjemahkan subtitle ke Bahasa Indonesia"
+                            }
+                            Text(
+                                text = subDesc,
+                                style = MaterialTheme.typography.labelSmall,
+                                color = if (autoSubtitleEnabled && tracksEvaluated && !hasTextTrack) {
+                                    MaterialTheme.colorScheme.onSurfaceVariant
+                                } else {
+                                    MaterialTheme.colorScheme.primary.takeIf { autoSubtitleEnabled }
+                                        ?: MaterialTheme.colorScheme.onSurfaceVariant
+                                },
+                                maxLines = 2,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Switch(
+                            checked = autoSubtitleEnabled,
+                            onCheckedChange = { autoSubtitleEnabled = it }
+                        )
                     }
                 }
 

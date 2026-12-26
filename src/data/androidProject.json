@@ -1,7 +1,7 @@
 {
-  "fileCount": 59,
-  "totalLines": 5140,
-  "zipBytes": 539984,
+  "fileCount": 60,
+  "totalLines": 5495,
+  "zipBytes": 543527,
   "files": [
     {
       "path": ".gitignore",
@@ -94,6 +94,11 @@
       "lines": 75
     },
     {
+      "path": "app/src/main/java/com/febri/tv/data/network/SubtitleTranslator.kt",
+      "size": 4025,
+      "lines": 105
+    },
+    {
       "path": "app/src/main/java/com/febri/tv/data/parser/M3uParser.kt",
       "size": 8038,
       "lines": 201
@@ -140,8 +145,8 @@
     },
     {
       "path": "app/src/main/java/com/febri/tv/ui/screens/PlayerScreen.kt",
-      "size": 33259,
-      "lines": 753
+      "size": 45183,
+      "lines": 1003
     },
     {
       "path": "app/src/main/java/com/febri/tv/ui/screens/SettingsScreen.kt",
