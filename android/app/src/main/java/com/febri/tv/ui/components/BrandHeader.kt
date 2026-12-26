@@ -29,7 +29,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.febri.tv.R
 import com.febri.tv.ui.theme.FebriError
-import com.febri.tv.ui.theme.FebriPurpleLight
 import kotlinx.coroutines.delay
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -70,22 +69,12 @@ fun BrandHeader(
                     .clip(RoundedCornerShape(10.dp))
             )
             Spacer(modifier = Modifier.width(10.dp))
-            Text(
-                text = "FEBRI",
-                style = MaterialTheme.typography.headlineSmall.copy(
-                    fontWeight = FontWeight.Bold,
-                    letterSpacing = 0.8.sp
-                ),
-                color = MaterialTheme.colorScheme.onBackground
-            )
-            Spacer(modifier = Modifier.width(4.dp))
-            Text(
-                text = "TV",
-                style = MaterialTheme.typography.headlineSmall.copy(
-                    fontWeight = FontWeight.Bold,
-                    letterSpacing = 0.8.sp
-                ),
-                color = FebriPurpleLight
+            RedWhiteSweepText(
+                text = "FEBRI TV",
+                fontSize = 20.sp,
+                fontWeight = FontWeight.ExtraBold,
+                letterSpacing = 0.9.sp,
+                durationMillis = 2800
             )
             Spacer(modifier = Modifier.width(10.dp))
             Text(

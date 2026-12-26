@@ -10,12 +10,6 @@ import android.view.WindowManager
 import androidx.activity.compose.BackHandler
 import androidx.annotation.OptIn
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.core.LinearEasing
-import androidx.compose.animation.core.RepeatMode
-import androidx.compose.animation.core.animateFloat
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
-import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.background
@@ -93,7 +87,6 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -128,6 +121,7 @@ import com.febri.tv.data.model.EpgNowNext
 import com.febri.tv.data.network.NetworkClient
 import com.febri.tv.data.network.SubtitleTranslator
 import com.febri.tv.ui.components.ChannelCard
+import com.febri.tv.ui.components.RedWhiteSweepText
 import com.febri.tv.ui.theme.FebriError
 import com.febri.tv.ui.theme.FebriPurple
 import com.febri.tv.util.Formatters
@@ -195,18 +189,6 @@ fun PlayerScreen(
     var showQualitySheet by remember { mutableStateOf(false) }
     var availableQualities by remember { mutableStateOf(listOf(VideoQualityOption.AUTO)) }
     var selectedQualityId by remember { mutableStateOf(VideoQualityOption.AUTO.id) }
-
-    // Transisi warna merah-putih halus pada watermark teks "FEBRI TV"
-    val watermarkTransition = rememberInfiniteTransition(label = "watermark_red_white")
-    val watermarkShift by watermarkTransition.animateFloat(
-        initialValue = -80f,
-        targetValue = 220f,
-        animationSpec = infiniteRepeatable(
-            animation = tween(durationMillis = 4800, easing = LinearEasing),
-            repeatMode = RepeatMode.Restart
-        ),
-        label = "watermark_shift"
-    )
 
     // Konfigurasi ExoPlayer dengan OkHttpDataSource & buffer adaptif untuk hemat RAM
     val exoPlayer = remember(lowBufferMode) {
@@ -528,30 +510,20 @@ fun PlayerScreen(
                 modifier = Modifier.fillMaxSize()
             )
 
-            // Watermark teks halus merah-putih di kiri atas saat menonton (tidak menghalangi sentuhan/kontrol)
+            // Watermark teks halus merah-putih menyapu F -> V di kiri atas (tidak menghalangi sentuhan/kontrol)
             if (!showControls && errorMessage == null) {
-                val watermarkBrush = Brush.linearGradient(
-                    colors = listOf(
-                        Color.White.copy(alpha = 0.60f),
-                        Color(0xFFEF4444).copy(alpha = 0.60f),
-                        Color.White.copy(alpha = 0.60f)
-                    ),
-                    start = Offset(watermarkShift, 0f),
-                    end = Offset(watermarkShift + 110f, 16f)
-                )
-                Text(
+                RedWhiteSweepText(
                     text = "FEBRI TV",
-                    style = TextStyle(
-                        brush = watermarkBrush,
-                        fontSize = 12.sp,
-                        fontStyle = FontStyle.Italic,
-                        fontWeight = FontWeight.SemiBold,
-                        letterSpacing = 2.4.sp,
-                        shadow = Shadow(
-                            color = Color.Black.copy(alpha = 0.55f),
-                            offset = Offset(0f, 1.5f),
-                            blurRadius = 4f
-                        )
+                    fontSize = 12.sp,
+                    fontStyle = FontStyle.Italic,
+                    fontWeight = FontWeight.SemiBold,
+                    letterSpacing = 2.4.sp,
+                    alpha = 0.60f,
+                    durationMillis = 3600,
+                    shadow = Shadow(
+                        color = Color.Black.copy(alpha = 0.55f),
+                        offset = Offset(0f, 1.5f),
+                        blurRadius = 4f
                     ),
                     modifier = Modifier
                         .align(Alignment.TopStart)

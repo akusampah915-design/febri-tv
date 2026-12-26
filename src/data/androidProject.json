@@ -1,8 +1,13 @@
 {
-  "fileCount": 61,
-  "totalLines": 5947,
-  "zipBytes": 547896,
+  "fileCount": 62,
+  "totalLines": 6042,
+  "zipBytes": 547223,
   "files": [
+    {
+      "path": ".github/workflows/build-apk.yml",
+      "size": 2464,
+      "lines": 76
+    },
     {
       "path": ".gitignore",
       "size": 126,
@@ -12,41 +17,6 @@
       "path": "README.md",
       "size": 3105,
       "lines": 50
-    },
-    {
-      "path": "build.gradle.kts",
-      "size": 170,
-      "lines": 5
-    },
-    {
-      "path": "gradle.properties",
-      "size": 191,
-      "lines": 5
-    },
-    {
-      "path": "gradlew",
-      "size": 1482,
-      "lines": 56
-    },
-    {
-      "path": "gradlew.bat",
-      "size": 1217,
-      "lines": 49
-    },
-    {
-      "path": "local.properties.example",
-      "size": 324,
-      "lines": 6
-    },
-    {
-      "path": "settings.gradle.kts",
-      "size": 533,
-      "lines": 24
-    },
-    {
-      "path": ".github/workflows/build-apk.yml",
-      "size": 2464,
-      "lines": 76
     },
     {
       "path": "app/build.gradle.kts",
@@ -110,8 +80,8 @@
     },
     {
       "path": "app/src/main/java/com/febri/tv/ui/components/BrandHeader.kt",
-      "size": 4355,
-      "lines": 121
+      "size": 3909,
+      "lines": 110
     },
     {
       "path": "app/src/main/java/com/febri/tv/ui/components/ChannelCard.kt",
@@ -122,6 +92,11 @@
       "path": "app/src/main/java/com/febri/tv/ui/components/PlaylistDialogs.kt",
       "size": 7937,
       "lines": 208
+    },
+    {
+      "path": "app/src/main/java/com/febri/tv/ui/components/RedWhiteSweepText.kt",
+      "size": 4842,
+      "lines": 134
     },
     {
       "path": "app/src/main/java/com/febri/tv/ui/components/SplashIntroOverlay.kt",
@@ -150,8 +125,8 @@
     },
     {
       "path": "app/src/main/java/com/febri/tv/ui/screens/PlayerScreen.kt",
-      "size": 56654,
-      "lines": 1246
+      "size": 55365,
+      "lines": 1218
     },
     {
       "path": "app/src/main/java/com/febri/tv/ui/screens/SettingsScreen.kt",
@@ -299,6 +274,11 @@
       "lines": 11
     },
     {
+      "path": "build.gradle.kts",
+      "size": 170,
+      "lines": 5
+    },
+    {
       "path": "gradle/libs.versions.toml",
       "size": 3084,
       "lines": 47
@@ -307,6 +287,31 @@
       "path": "gradle/wrapper/gradle-wrapper.properties",
       "size": 250,
       "lines": 7
+    },
+    {
+      "path": "gradle.properties",
+      "size": 191,
+      "lines": 5
+    },
+    {
+      "path": "gradlew",
+      "size": 1482,
+      "lines": 56
+    },
+    {
+      "path": "gradlew.bat",
+      "size": 1217,
+      "lines": 49
+    },
+    {
+      "path": "local.properties.example",
+      "size": 324,
+      "lines": 6
+    },
+    {
+      "path": "settings.gradle.kts",
+      "size": 533,
+      "lines": 24
     }
   ]
 }
