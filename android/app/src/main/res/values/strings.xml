@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Yana TV</string>
+    <string name="app_name">YANA TV</string>
     <string name="nav_home">Beranda</string>
     <string name="nav_categories">Kategori</string>
     <string name="nav_favorites">Favorit</string>

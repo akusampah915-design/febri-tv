@@ -126,6 +126,10 @@ import com.febri.tv.ui.theme.FebriError
 import com.febri.tv.ui.theme.YanaRed
 import com.febri.tv.util.Formatters
 import kotlinx.coroutines.delay
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
+import java.util.TimeZone
 
 @OptIn(UnstableApi::class)
 @kotlin.OptIn(ExperimentalMaterial3Api::class)
@@ -170,8 +174,19 @@ fun PlayerScreen(
     var wasPlayingBeforePause by remember { mutableStateOf(false) }
     var errorMessage by remember { mutableStateOf<String?>(null) }
     var retryCounter by remember { mutableIntStateOf(0) }
+    var isPlayerResumed by remember(lifecycleOwner) {
+        mutableStateOf(lifecycleOwner.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))
+    }
     val latestIsConnected by rememberUpdatedState(isConnected)
     val latestIsFullscreen by rememberUpdatedState(isFullscreen)
+
+    // Jam real-time WIB ringan di pojok kiri bawah pemutar (berhenti otomatis saat layar dijeda)
+    val wibFormatter = remember {
+        SimpleDateFormat("HH:mm:ss", Locale("id", "ID")).apply {
+            timeZone = TimeZone.getTimeZone("Asia/Jakarta")
+        }
+    }
+    var wibTime by remember { mutableStateOf(wibFormatter.format(Date())) }
 
     // State subtitle otomatis (Bahasa Indonesia) — audio asli siaran tidak diubah
     var autoSubtitleEnabled by rememberSaveable { mutableStateOf(false) }
@@ -413,15 +428,27 @@ fun PlayerScreen(
         }
     }
 
+    // Update jam real-time WIB hanya saat layar aktif agar ringan di vivo Y18
+    LaunchedEffect(isPlayerResumed) {
+        if (isPlayerResumed) {
+            while (true) {
+                wibTime = wibFormatter.format(Date())
+                delay(1000L)
+            }
+        }
+    }
+
     // Lifecycle pause/resume agar hemat RAM & baterai
     DisposableEffect(lifecycleOwner, exoPlayer) {
         val observer = LifecycleEventObserver { _, event ->
             when (event) {
                 Lifecycle.Event.ON_PAUSE, Lifecycle.Event.ON_STOP -> {
+                    isPlayerResumed = false
                     wasPlayingBeforePause = exoPlayer.isPlaying
                     exoPlayer.pause()
                 }
                 Lifecycle.Event.ON_RESUME -> {
+                    isPlayerResumed = true
                     if (errorMessage == null && wasPlayingBeforePause) {
                         exoPlayer.play()
                     }
@@ -510,10 +537,10 @@ fun PlayerScreen(
                 modifier = Modifier.fillMaxSize()
             )
 
-            // Watermark teks halus "Yana TV" berwarna putih di kiri atas (tidak menghalangi sentuhan/kontrol)
+            // Watermark teks halus "YANA TV" berwarna putih di kiri atas (tidak menghalangi sentuhan/kontrol)
             if (!showControls && errorMessage == null) {
                 Text(
-                    text = "Yana TV",
+                    text = "YANA TV",
                     maxLines = 1,
                     softWrap = false,
                     style = TextStyle(
@@ -532,6 +559,49 @@ fun PlayerScreen(
                         .align(Alignment.TopStart)
                         .padding(start = 16.dp, top = 14.dp)
                 )
+
+                // Logo/watermark "YANA TV" putih + jam real-time WIB di kiri bawah (tidak menghalangi sentuhan/kontrol)
+                Column(
+                    horizontalAlignment = Alignment.Start,
+                    modifier = Modifier
+                        .align(Alignment.BottomStart)
+                        .padding(start = 16.dp, bottom = 14.dp)
+                ) {
+                    Text(
+                        text = "YANA TV",
+                        maxLines = 1,
+                        softWrap = false,
+                        style = TextStyle(
+                            color = Color.White.copy(alpha = 0.62f),
+                            fontSize = 12.sp,
+                            fontStyle = FontStyle.Italic,
+                            fontWeight = FontWeight.SemiBold,
+                            letterSpacing = 2.2.sp,
+                            shadow = Shadow(
+                                color = Color.Black.copy(alpha = 0.6f),
+                                offset = Offset(0f, 1.5f),
+                                blurRadius = 4f
+                            )
+                        )
+                    )
+                    Text(
+                        text = "$wibTime WIB",
+                        maxLines = 1,
+                        softWrap = false,
+                        style = TextStyle(
+                            color = Color.White.copy(alpha = 0.72f),
+                            fontSize = 10.sp,
+                            fontWeight = FontWeight.Medium,
+                            letterSpacing = 0.6.sp,
+                            shadow = Shadow(
+                                color = Color.Black.copy(alpha = 0.65f),
+                                offset = Offset(0f, 1.2f),
+                                blurRadius = 3f
+                            )
+                        ),
+                        modifier = Modifier.padding(top = 1.dp)
+                    )
+                }
             }
 
             // Overlay subtitle terjemahan Bahasa Indonesia di bagian bawah (tidak menghalangi sentuhan)
@@ -547,7 +617,7 @@ fun PlayerScreen(
                             .padding(
                                 start = 18.dp,
                                 end = 18.dp,
-                                bottom = if (showControls) 56.dp else 14.dp
+                                bottom = if (showControls) 56.dp else 48.dp
                             )
                     ) {
                         if (showSubtitleText) {

@@ -98,7 +98,7 @@ export default function App() {
           >
             <YanaLogoMark />
             <span className="font-display text-lg font-bold tracking-tight text-white">
-              Yana TV
+              YANA TV
             </span>
           </a>
 
@@ -143,7 +143,7 @@ export default function App() {
           </p>
 
           <h1 className="text-[clamp(2.1rem,4vw,3.25rem)] leading-[1.1] font-bold tracking-tight text-white mb-5 text-balance">
-            Proyek Android native Yana TV siap dibangun menjadi APK
+            Proyek Android native YANA TV siap dibangun menjadi APK
           </h1>
 
           <p className="text-base leading-relaxed text-neutral-300 max-w-[65ch] mb-8">
@@ -370,7 +370,7 @@ export default function App() {
 
       <footer className="w-full border-t border-white/10">
         <div className="max-w-5xl mx-auto px-6 py-5 flex flex-wrap items-center justify-between gap-4 text-xs text-neutral-500">
-          <span>Yana TV · com.yanatv.app</span>
+          <span>YANA TV · com.yanatv.app</span>
           <span>app/build/outputs/apk/debug/app-debug.apk</span>
         </div>
       </footer>

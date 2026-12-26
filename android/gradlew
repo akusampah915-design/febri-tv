@@ -1,6 +1,6 @@
 #!/bin/sh
 
-# Gradle startup script for POSIX shells (Yana TV)
+# Gradle startup script for POSIX shells (YANA TV)
 
 APP_NAME="Gradle"
 APP_BASE_NAME=`basename "$0"`

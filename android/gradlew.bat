@@ -1,4 +1,4 @@
-@rem Gradle startup script for Windows (Yana TV)
+@rem Gradle startup script for Windows (YANA TV)
 
 @if "%DEBUG%"=="" @echo off
 @rem Set local scope for the variables with windows NT shell

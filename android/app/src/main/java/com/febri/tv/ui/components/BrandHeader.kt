@@ -64,14 +64,14 @@ fun BrandHeader(
         Row(verticalAlignment = Alignment.CenterVertically) {
             Image(
                 painter = painterResource(id = R.drawable.ic_yana_tv_logo),
-                contentDescription = "Logo Yana TV",
+                contentDescription = "Logo YANA TV",
                 modifier = Modifier
                     .size(36.dp)
                     .clip(RoundedCornerShape(10.dp))
             )
             Spacer(modifier = Modifier.width(10.dp))
             Text(
-                text = "Yana TV",
+                text = "YANA TV",
                 color = Color.White,
                 fontSize = 20.sp,
                 fontWeight = FontWeight.ExtraBold,

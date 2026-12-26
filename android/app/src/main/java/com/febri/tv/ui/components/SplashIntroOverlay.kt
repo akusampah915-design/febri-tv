@@ -36,8 +36,8 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 /**
- * Animasi pembuka saat aplikasi Yana TV dibuka:
- * teks "Yana TV" berwarna putih bersih dengan gerak masuk yang halus.
+ * Animasi pembuka saat aplikasi YANA TV dibuka:
+ * teks "YANA TV" berwarna putih bersih dengan gerak masuk yang halus.
  * Mengetuk layar akan langsung melewati intro.
  */
 @Composable
@@ -95,7 +95,7 @@ fun SplashIntroOverlay(
                 }
         ) {
             Text(
-                text = "Yana TV",
+                text = "YANA TV",
                 style = TextStyle(
                     color = Color.White,
                     fontSize = 40.sp,

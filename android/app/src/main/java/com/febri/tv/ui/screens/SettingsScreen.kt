@@ -235,11 +235,11 @@ fun SettingsScreen(
             }
         }
 
-        // Tentang Yana TV
+        // Tentang YANA TV
         item(key = "about_section") {
-            SettingsSection(title = "Tentang Yana TV") {
+            SettingsSection(title = "Tentang YANA TV") {
                 Text(
-                    text = "Yana TV adalah pemutar siaran televisi langsung berbasis Kotlin, Jetpack Compose, dan AndroidX Media3 ExoPlayer. Semua playlist, favorit, dan riwayat disimpan lokal di perangkat Anda tanpa dikirim ke server pihak ketiga.",
+                    text = "YANA TV adalah pemutar siaran televisi langsung berbasis Kotlin, Jetpack Compose, dan AndroidX Media3 ExoPlayer. Semua playlist, favorit, dan riwayat disimpan lokal di perangkat Anda tanpa dikirim ke server pihak ketiga.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )

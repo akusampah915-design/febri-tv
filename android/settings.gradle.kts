@@ -20,5 +20,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Yana-TV"
+rootProject.name = "YANA-TV"
 include(":app")

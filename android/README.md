@@ -1,8 +1,8 @@
-# Yana TV — Aplikasi Android Native
+# YANA TV — Aplikasi Android Native
 
 Aplikasi pemutar siaran televisi langsung berbasis **Kotlin**, **Jetpack Compose**, dan **AndroidX Media3 ExoPlayer**.
 
-- **Nama Aplikasi**: Yana TV
+- **Nama Aplikasi**: YANA TV
 - **Application ID**: `com.yanatv.app` (namespace internal: `com.febri.tv`)
 - **Bahasa**: Indonesia
 - **Target SDK**: Android 14 (API 34), minimum Android 7.0 (API 24)
@@ -10,9 +10,9 @@ Aplikasi pemutar siaran televisi langsung berbasis **Kotlin**, **Jetpack Compose
 
 ## Fitur Utama
 
-1. **Beranda**: Header logo Yana TV dengan jam real-time WIB, kolom pencarian channel, filter kategori, kartu channel berlogo, section Favorit, dan Riwayat terakhir ditonton.
+1. **Beranda**: Header logo YANA TV dengan jam real-time WIB, kolom pencarian channel, filter kategori, kartu channel berlogo, section Favorit, dan Riwayat terakhir ditonton.
 2. **Sistem Playlist M3U/M3U8**: Import dari URL, import dari file lokal Android (Storage Access Framework), simpan salinan offline, refresh playlist, hapus playlist, dan jumlah channel yang berhasil dimuat. Mendukung `#EXTM3U`, `#EXTINF`, `tvg-id`, `tvg-name`, `tvg-logo`, `group-title`, serta `url-tvg` / `x-tvg-url`. URL playlist disimpan terpisah dari URL streaming channel.
-3. **Pemutar Live TV (Media3 ExoPlayer)**: Mendukung HLS (`.m3u8`), DASH, dan format stream umum lainnya. Dilengkapi fullscreen immersive, mode landscape, ukuran layar (Fit/Fill/Zoom), pengaturan kualitas video, Subtitle Otomatis (ID), watermark Yana TV merah-putih, play/pause, kontrol volume & mute, ganti channel (sebelumnya/berikutnya + daftar channel di player), indikator loading, pesan error yang jelas, dan tombol Coba Lagi. Tidak memutar otomatis tanpa pilihan pengguna.
+3. **Pemutar Live TV (Media3 ExoPlayer)**: Mendukung HLS (`.m3u8`), DASH, dan format stream umum lainnya. Dilengkapi fullscreen immersive, mode landscape, ukuran layar (Fit/Fill/Zoom), pengaturan kualitas video, Subtitle Otomatis (ID), watermark putih YANA TV (kiri atas & kiri bawah) lengkap dengan jam real-time WIB di kiri bawah, play/pause, kontrol volume & mute, ganti channel (sebelumnya/berikutnya + daftar channel di player), indikator loading, pesan error yang jelas, dan tombol Coba Lagi. Tidak memutar otomatis tanpa pilihan pengguna.
 4. **Kategori Dinamis**: Semua, Nasional, Berita, Hiburan, Olahraga, Anak-anak, serta kategori lain otomatis dari `group-title` playlist. Tanpa channel palsu.
 5. **Favorit & Riwayat Lokal**: Semua favorit, riwayat tontonan, dan channel terakhir disimpan lokal di perangkat.
 6. **EPG (XMLTV)**: Mendukung jadwal acara berbasis `XmlPullParser` streaming yang dicocokkan lewat `tvg-id`. Tidak pernah mengarang jadwal jika data EPG tidak tersedia.

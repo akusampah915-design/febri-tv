@@ -30,14 +30,14 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 
 /**
- * Teks "Yana TV" bernuansa merah-putih dengan animasi kilau menyapu halus
+ * Teks "YANA TV" bernuansa merah-putih dengan animasi kilau menyapu halus
  * dari huruf awal ("Y") hingga huruf akhir ("V"), lalu mengulang kembali dari awal.
  * Animasi otomatis berhenti saat layar tidak aktif agar ringan di perangkat seperti vivo Y18.
  */
 @Composable
 fun RedWhiteSweepText(
     modifier: Modifier = Modifier,
-    text: String = "Yana TV",
+    text: String = "YANA TV",
     fontSize: TextUnit = 20.sp,
     fontWeight: FontWeight = FontWeight.ExtraBold,
     fontStyle: FontStyle = FontStyle.Normal,
