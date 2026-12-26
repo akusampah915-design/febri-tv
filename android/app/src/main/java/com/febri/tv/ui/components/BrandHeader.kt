@@ -23,6 +23,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -69,12 +70,13 @@ fun BrandHeader(
                     .clip(RoundedCornerShape(10.dp))
             )
             Spacer(modifier = Modifier.width(10.dp))
-            RedWhiteSweepText(
+            Text(
                 text = "Yana TV",
+                color = Color.White,
                 fontSize = 20.sp,
                 fontWeight = FontWeight.ExtraBold,
                 letterSpacing = 0.9.sp,
-                durationMillis = 2800
+                maxLines = 1
             )
             Spacer(modifier = Modifier.width(10.dp))
             Text(

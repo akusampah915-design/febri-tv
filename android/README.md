@@ -3,7 +3,7 @@
 Aplikasi pemutar siaran televisi langsung berbasis **Kotlin**, **Jetpack Compose**, dan **AndroidX Media3 ExoPlayer**.
 
 - **Nama Aplikasi**: Yana TV
-- **Package Name**: `com.febri.tv`
+- **Application ID**: `com.yanatv.app` (namespace internal: `com.febri.tv`)
 - **Bahasa**: Indonesia
 - **Target SDK**: Android 14 (API 34), minimum Android 7.0 (API 24)
 - **Tema**: Hitam, Merah, dan Putih

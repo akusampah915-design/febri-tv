@@ -35,18 +35,18 @@ function YanaLogoMark() {
       aria-hidden="true"
       className="shrink-0"
     >
-      <rect x="4" y="4" width="40" height="40" rx="10" fill="#1A0D0F" />
+      <rect x="4" y="4" width="40" height="40" rx="10" fill="#1A1516" />
       <rect
         x="9"
         y="14"
         width="30"
         height="21"
         rx="4"
-        stroke="#DC2626"
+        stroke="#FFFFFF"
         strokeWidth="2.8"
       />
       <path d="M21 19.5L30 24.5L21 29.5V19.5Z" fill="#FFFFFF" />
-      <rect x="18" y="38" width="12" height="2.4" rx="1.2" fill="#EF4444" />
+      <rect x="18" y="38" width="12" height="2.4" rx="1.2" fill="#FFFFFF" />
     </svg>
   );
 }
@@ -98,7 +98,7 @@ export default function App() {
           >
             <YanaLogoMark />
             <span className="font-display text-lg font-bold tracking-tight text-white">
-              Yana <span className="text-[#EF4444]">TV</span>
+              Yana TV
             </span>
           </a>
 
@@ -139,7 +139,7 @@ export default function App() {
       >
         <section className="max-w-3xl mb-14">
           <p className="text-xs text-[#EF4444] tracking-wide mb-4">
-            com.febri.tv · Kotlin · Jetpack Compose · AndroidX Media3 ExoPlayer
+            com.yanatv.app · Kotlin · Jetpack Compose · AndroidX Media3 ExoPlayer
           </p>
 
           <h1 className="text-[clamp(2.1rem,4vw,3.25rem)] leading-[1.1] font-bold tracking-tight text-white mb-5 text-balance">
@@ -370,7 +370,7 @@ export default function App() {
 
       <footer className="w-full border-t border-white/10">
         <div className="max-w-5xl mx-auto px-6 py-5 flex flex-wrap items-center justify-between gap-4 text-xs text-neutral-500">
-          <span>Yana TV · com.febri.tv</span>
+          <span>Yana TV · com.yanatv.app</span>
           <span>app/build/outputs/apk/debug/app-debug.apk</span>
         </div>
       </footer>

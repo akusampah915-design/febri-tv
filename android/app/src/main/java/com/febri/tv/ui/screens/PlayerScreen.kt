@@ -87,6 +87,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -121,7 +122,6 @@ import com.febri.tv.data.model.EpgNowNext
 import com.febri.tv.data.network.NetworkClient
 import com.febri.tv.data.network.SubtitleTranslator
 import com.febri.tv.ui.components.ChannelCard
-import com.febri.tv.ui.components.RedWhiteSweepText
 import com.febri.tv.ui.theme.FebriError
 import com.febri.tv.ui.theme.YanaRed
 import com.febri.tv.util.Formatters
@@ -510,20 +510,23 @@ fun PlayerScreen(
                 modifier = Modifier.fillMaxSize()
             )
 
-            // Watermark teks halus merah-putih menyapu Y -> V di kiri atas (tidak menghalangi sentuhan/kontrol)
+            // Watermark teks halus "Yana TV" berwarna putih di kiri atas (tidak menghalangi sentuhan/kontrol)
             if (!showControls && errorMessage == null) {
-                RedWhiteSweepText(
+                Text(
                     text = "Yana TV",
-                    fontSize = 12.sp,
-                    fontStyle = FontStyle.Italic,
-                    fontWeight = FontWeight.SemiBold,
-                    letterSpacing = 2.4.sp,
-                    alpha = 0.60f,
-                    durationMillis = 3600,
-                    shadow = Shadow(
-                        color = Color.Black.copy(alpha = 0.55f),
-                        offset = Offset(0f, 1.5f),
-                        blurRadius = 4f
+                    maxLines = 1,
+                    softWrap = false,
+                    style = TextStyle(
+                        color = Color.White.copy(alpha = 0.62f),
+                        fontSize = 12.sp,
+                        fontStyle = FontStyle.Italic,
+                        fontWeight = FontWeight.SemiBold,
+                        letterSpacing = 2.4.sp,
+                        shadow = Shadow(
+                            color = Color.Black.copy(alpha = 0.6f),
+                            offset = Offset(0f, 1.5f),
+                            blurRadius = 4f
+                        )
                     ),
                     modifier = Modifier
                         .align(Alignment.TopStart)

@@ -1,7 +1,7 @@
 {
   "fileCount": 62,
-  "totalLines": 6042,
-  "zipBytes": 492055,
+  "totalLines": 6008,
+  "zipBytes": 322585,
   "files": [
     {
       "path": ".github/workflows/build-apk.yml",
@@ -15,12 +15,12 @@
     },
     {
       "path": "README.md",
-      "size": 3251,
+      "size": 3292,
       "lines": 50
     },
     {
       "path": "app/build.gradle.kts",
-      "size": 2427,
+      "size": 2429,
       "lines": 89
     },
     {
@@ -80,8 +80,8 @@
     },
     {
       "path": "app/src/main/java/com/febri/tv/ui/components/BrandHeader.kt",
-      "size": 3906,
-      "lines": 110
+      "size": 3963,
+      "lines": 112
     },
     {
       "path": "app/src/main/java/com/febri/tv/ui/components/ChannelCard.kt",
@@ -100,8 +100,8 @@
     },
     {
       "path": "app/src/main/java/com/febri/tv/ui/components/SplashIntroOverlay.kt",
-      "size": 5757,
-      "lines": 161
+      "size": 4350,
+      "lines": 122
     },
     {
       "path": "app/src/main/java/com/febri/tv/ui/navigation/Screen.kt",
@@ -125,8 +125,8 @@
     },
     {
       "path": "app/src/main/java/com/febri/tv/ui/screens/PlayerScreen.kt",
-      "size": 55332,
-      "lines": 1218
+      "size": 55462,
+      "lines": 1221
     },
     {
       "path": "app/src/main/java/com/febri/tv/ui/screens/SettingsScreen.kt",
@@ -160,32 +160,32 @@
     },
     {
       "path": "app/src/main/res/drawable/ic_yana_tv_logo.xml",
-      "size": 1088,
+      "size": 1127,
       "lines": 24
     },
     {
       "path": "app/src/main/res/drawable-hdpi/ic_launcher_foreground.png",
-      "size": 17841,
+      "size": 13895,
       "lines": 0
     },
     {
       "path": "app/src/main/res/drawable-mdpi/ic_launcher_foreground.png",
-      "size": 9100,
+      "size": 8052,
       "lines": 0
     },
     {
       "path": "app/src/main/res/drawable-xhdpi/ic_launcher_foreground.png",
-      "size": 29626,
+      "size": 20388,
       "lines": 0
     },
     {
       "path": "app/src/main/res/drawable-xxhdpi/ic_launcher_foreground.png",
-      "size": 65017,
+      "size": 34888,
       "lines": 0
     },
     {
       "path": "app/src/main/res/drawable-xxxhdpi/ic_launcher_foreground.png",
-      "size": 116537,
+      "size": 51290,
       "lines": 0
     },
     {
@@ -200,52 +200,52 @@
     },
     {
       "path": "app/src/main/res/mipmap-hdpi/ic_launcher.png",
-      "size": 13934,
+      "size": 7957,
       "lines": 0
     },
     {
       "path": "app/src/main/res/mipmap-hdpi/ic_launcher_round.png",
-      "size": 6473,
+      "size": 6195,
       "lines": 0
     },
     {
       "path": "app/src/main/res/mipmap-mdpi/ic_launcher.png",
-      "size": 10688,
+      "size": 4477,
       "lines": 0
     },
     {
       "path": "app/src/main/res/mipmap-mdpi/ic_launcher_round.png",
-      "size": 3580,
+      "size": 3546,
       "lines": 0
     },
     {
       "path": "app/src/main/res/mipmap-xhdpi/ic_launcher.png",
-      "size": 18253,
+      "size": 11523,
       "lines": 0
     },
     {
       "path": "app/src/main/res/mipmap-xhdpi/ic_launcher_round.png",
-      "size": 10147,
+      "size": 9177,
       "lines": 0
     },
     {
       "path": "app/src/main/res/mipmap-xxhdpi/ic_launcher.png",
-      "size": 29437,
+      "size": 19622,
       "lines": 0
     },
     {
       "path": "app/src/main/res/mipmap-xxhdpi/ic_launcher_round.png",
-      "size": 19582,
+      "size": 15502,
       "lines": 0
     },
     {
       "path": "app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
-      "size": 45348,
+      "size": 28658,
       "lines": 0
     },
     {
       "path": "app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png",
-      "size": 31861,
+      "size": 22626,
       "lines": 0
     },
     {

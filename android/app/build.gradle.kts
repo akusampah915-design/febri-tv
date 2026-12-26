@@ -9,7 +9,7 @@ android {
     compileSdk = 34
 
     defaultConfig {
-        applicationId = "com.febri.tv"
+        applicationId = "com.yanatv.app"
         minSdk = 24
         targetSdk = 34
         versionCode = 1
