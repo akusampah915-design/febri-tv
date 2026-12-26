@@ -1,7 +1,7 @@
 {
   "fileCount": 59,
-  "totalLines": 5113,
-  "zipBytes": 539715,
+  "totalLines": 5140,
+  "zipBytes": 539984,
   "files": [
     {
       "path": ".gitignore",
@@ -140,8 +140,8 @@
     },
     {
       "path": "app/src/main/java/com/febri/tv/ui/screens/PlayerScreen.kt",
-      "size": 32082,
-      "lines": 726
+      "size": 33259,
+      "lines": 753
     },
     {
       "path": "app/src/main/java/com/febri/tv/ui/screens/SettingsScreen.kt",
