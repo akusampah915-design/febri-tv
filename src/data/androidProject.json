@@ -1,7 +1,7 @@
 {
-  "fileCount": 55,
-  "totalLines": 5136,
-  "zipBytes": 67036,
+  "fileCount": 59,
+  "totalLines": 5113,
+  "zipBytes": 539715,
   "files": [
     {
       "path": ".gitignore",
@@ -179,9 +179,29 @@
       "lines": 24
     },
     {
-      "path": "app/src/main/res/drawable/ic_launcher_foreground.xml",
-      "size": 1012,
-      "lines": 23
+      "path": "app/src/main/res/drawable-hdpi/ic_launcher_foreground.png",
+      "size": 23073,
+      "lines": 0
+    },
+    {
+      "path": "app/src/main/res/drawable-mdpi/ic_launcher_foreground.png",
+      "size": 12116,
+      "lines": 0
+    },
+    {
+      "path": "app/src/main/res/drawable-xhdpi/ic_launcher_foreground.png",
+      "size": 36404,
+      "lines": 0
+    },
+    {
+      "path": "app/src/main/res/drawable-xxhdpi/ic_launcher_foreground.png",
+      "size": 68013,
+      "lines": 0
+    },
+    {
+      "path": "app/src/main/res/drawable-xxxhdpi/ic_launcher_foreground.png",
+      "size": 106985,
+      "lines": 0
     },
     {
       "path": "app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml",
@@ -195,52 +215,52 @@
     },
     {
       "path": "app/src/main/res/mipmap-hdpi/ic_launcher.png",
-      "size": 543,
+      "size": 11996,
       "lines": 0
     },
     {
       "path": "app/src/main/res/mipmap-hdpi/ic_launcher_round.png",
-      "size": 606,
+      "size": 9874,
       "lines": 0
     },
     {
       "path": "app/src/main/res/mipmap-mdpi/ic_launcher.png",
-      "size": 358,
+      "size": 6156,
       "lines": 0
     },
     {
       "path": "app/src/main/res/mipmap-mdpi/ic_launcher_round.png",
-      "size": 437,
+      "size": 5201,
       "lines": 0
     },
     {
       "path": "app/src/main/res/mipmap-xhdpi/ic_launcher.png",
-      "size": 612,
+      "size": 18960,
       "lines": 0
     },
     {
       "path": "app/src/main/res/mipmap-xhdpi/ic_launcher_round.png",
-      "size": 751,
+      "size": 15829,
       "lines": 0
     },
     {
       "path": "app/src/main/res/mipmap-xxhdpi/ic_launcher.png",
-      "size": 929,
+      "size": 35931,
       "lines": 0
     },
     {
       "path": "app/src/main/res/mipmap-xxhdpi/ic_launcher_round.png",
-      "size": 1184,
+      "size": 29740,
       "lines": 0
     },
     {
       "path": "app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
-      "size": 1299,
+      "size": 55596,
       "lines": 0
     },
     {
       "path": "app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png",
-      "size": 1648,
+      "size": 46389,
       "lines": 0
     },
     {
