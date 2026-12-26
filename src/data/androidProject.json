@@ -1,7 +1,7 @@
 {
   "fileCount": 60,
-  "totalLines": 5495,
-  "zipBytes": 543527,
+  "totalLines": 5551,
+  "zipBytes": 544099,
   "files": [
     {
       "path": ".gitignore",
@@ -110,8 +110,8 @@
     },
     {
       "path": "app/src/main/java/com/febri/tv/ui/components/BrandHeader.kt",
-      "size": 3205,
-      "lines": 87
+      "size": 4355,
+      "lines": 121
     },
     {
       "path": "app/src/main/java/com/febri/tv/ui/components/ChannelCard.kt",
@@ -145,8 +145,8 @@
     },
     {
       "path": "app/src/main/java/com/febri/tv/ui/screens/PlayerScreen.kt",
-      "size": 45183,
-      "lines": 1003
+      "size": 46197,
+      "lines": 1025
     },
     {
       "path": "app/src/main/java/com/febri/tv/ui/screens/SettingsScreen.kt",

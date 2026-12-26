@@ -4,6 +4,7 @@ import android.app.Activity
 import android.content.Context
 import android.content.pm.ActivityInfo
 import android.media.AudioManager
+import android.os.Build
 import android.view.View
 import android.view.WindowManager
 import androidx.activity.compose.BackHandler
@@ -163,6 +164,7 @@ fun PlayerScreen(
     var errorMessage by remember { mutableStateOf<String?>(null) }
     var retryCounter by remember { mutableIntStateOf(0) }
     val latestIsConnected by rememberUpdatedState(isConnected)
+    val latestIsFullscreen by rememberUpdatedState(isFullscreen)
 
     // State subtitle otomatis (Bahasa Indonesia) — audio asli siaran tidak diubah
     var autoSubtitleEnabled by rememberSaveable { mutableStateOf(false) }
@@ -371,6 +373,9 @@ fun PlayerScreen(
                     if (errorMessage == null && wasPlayingBeforePause) {
                         exoPlayer.play()
                     }
+                    if (latestIsFullscreen) {
+                        applyImmersiveFullscreen(activity, true)
+                    }
                 }
                 else -> Unit
             }
@@ -379,7 +384,7 @@ fun PlayerScreen(
         onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
     }
 
-    // Orientasi & mode fullscreen + keep screen on
+    // Orientasi & mode fullscreen edge-to-edge (immersive + cutout short edges untuk vivo Y18)
     DisposableEffect(activity, isLandscape, isFullscreen) {
         activity?.window?.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         activity?.requestedOrientation = if (isLandscape) {
@@ -388,21 +393,12 @@ fun PlayerScreen(
             ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
         }
 
-        val controller = activity?.window?.let {
-            WindowCompat.getInsetsController(it, it.decorView)
-        }
-        if (isFullscreen) {
-            controller?.systemBarsBehavior =
-                WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
-            controller?.hide(WindowInsetsCompat.Type.systemBars())
-        } else {
-            controller?.show(WindowInsetsCompat.Type.systemBars())
-        }
+        applyImmersiveFullscreen(activity, isFullscreen)
 
         onDispose {
             activity?.window?.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
             activity?.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
-            controller?.show(WindowInsetsCompat.Type.systemBars())
+            applyImmersiveFullscreen(activity, false)
         }
     }
 
@@ -753,7 +749,7 @@ fun PlayerScreen(
                         IconButton(onClick = {
                             val next = !isFullscreen
                             isFullscreen = next
-                            if (next) isLandscape = true
+                            isLandscape = next
                         }) {
                             Icon(
                                 imageVector = if (isFullscreen) Icons.Rounded.FullscreenExit else Icons.Rounded.Fullscreen,
@@ -999,5 +995,31 @@ private fun mapPlaybackError(error: PlaybackException, isConnected: Boolean): St
             "Perangkat gagal memproses video stream ini."
         else ->
             error.localizedMessage ?: "Terjadi kendala saat memutar channel."
+    }
+}
+
+private fun applyImmersiveFullscreen(activity: Activity?, enabled: Boolean) {
+    val window = activity?.window ?: return
+    val controller = WindowCompat.getInsetsController(window, window.decorView)
+    if (enabled) {
+        WindowCompat.setDecorFitsSystemWindows(window, false)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            val lp = window.attributes
+            lp.layoutInDisplayCutoutMode =
+                WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
+            window.attributes = lp
+        }
+        controller.systemBarsBehavior =
+            WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+        controller.hide(WindowInsetsCompat.Type.systemBars())
+    } else {
+        WindowCompat.setDecorFitsSystemWindows(window, true)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            val lp = window.attributes
+            lp.layoutInDisplayCutoutMode =
+                WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_DEFAULT
+            window.attributes = lp
+        }
+        controller.show(WindowInsetsCompat.Type.systemBars())
     }
 }

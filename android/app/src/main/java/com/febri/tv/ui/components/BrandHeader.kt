@@ -15,6 +15,11 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -25,6 +30,11 @@ import androidx.compose.ui.unit.sp
 import com.febri.tv.R
 import com.febri.tv.ui.theme.FebriError
 import com.febri.tv.ui.theme.FebriPurpleLight
+import kotlinx.coroutines.delay
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
+import java.util.TimeZone
 
 @Composable
 fun BrandHeader(
@@ -32,6 +42,20 @@ fun BrandHeader(
     onAddPlaylistClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val wibFormatter = remember {
+        SimpleDateFormat("HH:mm:ss", Locale("id", "ID")).apply {
+            timeZone = TimeZone.getTimeZone("Asia/Jakarta")
+        }
+    }
+    var wibTime by remember { mutableStateOf(wibFormatter.format(Date())) }
+
+    LaunchedEffect(Unit) {
+        while (true) {
+            wibTime = wibFormatter.format(Date())
+            delay(1000L)
+        }
+    }
+
     Row(
         modifier = modifier,
         verticalAlignment = Alignment.CenterVertically,
@@ -62,6 +86,16 @@ fun BrandHeader(
                     letterSpacing = 0.8.sp
                 ),
                 color = FebriPurpleLight
+            )
+            Spacer(modifier = Modifier.width(10.dp))
+            Text(
+                text = "$wibTime WIB",
+                style = MaterialTheme.typography.labelSmall.copy(
+                    fontWeight = FontWeight.Medium,
+                    letterSpacing = 0.4.sp
+                ),
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 1
             )
         }
 
