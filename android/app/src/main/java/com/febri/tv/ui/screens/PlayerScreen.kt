@@ -10,6 +10,12 @@ import android.view.WindowManager
 import androidx.activity.compose.BackHandler
 import androidx.annotation.OptIn
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.background
@@ -40,6 +46,7 @@ import androidx.compose.material.icons.rounded.Favorite
 import androidx.compose.material.icons.rounded.FavoriteBorder
 import androidx.compose.material.icons.rounded.Fullscreen
 import androidx.compose.material.icons.rounded.FullscreenExit
+import androidx.compose.material.icons.rounded.HighQuality
 import androidx.compose.material.icons.rounded.Pause
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Refresh
@@ -51,16 +58,21 @@ import androidx.compose.material.icons.rounded.VolumeUp
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -100,6 +112,7 @@ import androidx.media3.common.C
 import androidx.media3.common.MediaItem
 import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
+import androidx.media3.common.TrackSelectionOverride
 import androidx.media3.common.Tracks
 import androidx.media3.common.text.CueGroup
 import androidx.media3.common.util.UnstableApi
@@ -175,6 +188,26 @@ fun PlayerScreen(
     var translatedSubtitleText by remember { mutableStateOf("") }
     var subtitleStatus by remember { mutableStateOf<String?>(null) }
 
+    // State ukuran layar (Fit / Full / Zoom) & kualitas video Media3
+    var resizeOptionName by rememberSaveable { mutableStateOf(VideoResizeOption.FIT.name) }
+    val resizeOption = VideoResizeOption.entries.firstOrNull { it.name == resizeOptionName }
+        ?: VideoResizeOption.FIT
+    var showQualitySheet by remember { mutableStateOf(false) }
+    var availableQualities by remember { mutableStateOf(listOf(VideoQualityOption.AUTO)) }
+    var selectedQualityId by remember { mutableStateOf(VideoQualityOption.AUTO.id) }
+
+    // Transisi warna merah-putih halus pada watermark teks "FEBRI TV"
+    val watermarkTransition = rememberInfiniteTransition(label = "watermark_red_white")
+    val watermarkShift by watermarkTransition.animateFloat(
+        initialValue = -80f,
+        targetValue = 220f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(durationMillis = 4800, easing = LinearEasing),
+            repeatMode = RepeatMode.Restart
+        ),
+        label = "watermark_shift"
+    )
+
     // Konfigurasi ExoPlayer dengan OkHttpDataSource & buffer adaptif untuk hemat RAM
     val exoPlayer = remember(lowBufferMode) {
         val okHttpDataSourceFactory = OkHttpDataSource.Factory(NetworkClient.okHttpClient)
@@ -228,6 +261,7 @@ fun PlayerScreen(
                 var foundTextTrack = false
                 var selectedLang: String? = null
                 var fallbackLang: String? = null
+                val videoOptions = mutableListOf<VideoQualityOption>()
 
                 for (group in tracks.groups) {
                     if (group.type == C.TRACK_TYPE_TEXT) {
@@ -243,7 +277,37 @@ fun PlayerScreen(
                                 }
                             }
                         }
+                    } else if (group.type == C.TRACK_TYPE_VIDEO) {
+                        val mediaGroup = group.mediaTrackGroup
+                        for (i in 0 until group.length) {
+                            if (group.isTrackSupported(i)) {
+                                val fmt = group.getTrackFormat(i)
+                                val h = fmt.height
+                                val br = fmt.bitrate
+                                if (h > 0) {
+                                    val id = "${mediaGroup.id}_${i}_${h}_$br"
+                                    val label = "${h}p"
+                                    videoOptions.add(
+                                        VideoQualityOption(
+                                            id = id,
+                                            label = label,
+                                            height = h,
+                                            bitrate = br,
+                                            override = TrackSelectionOverride(mediaGroup, i)
+                                        )
+                                    )
+                                }
+                            }
+                        }
                     }
+                }
+
+                val sortedVideos = videoOptions
+                    .sortedWith(compareByDescending<VideoQualityOption> { it.height }.thenByDescending { it.bitrate })
+                    .distinctBy { it.label }
+                availableQualities = listOf(VideoQualityOption.AUTO) + sortedVideos
+                if (availableQualities.none { it.id == selectedQualityId }) {
+                    selectedQualityId = VideoQualityOption.AUTO.id
                 }
 
                 hasTextTrack = foundTextTrack
@@ -338,6 +402,12 @@ fun PlayerScreen(
         rawCueText = ""
         translatedSubtitleText = ""
         subtitleStatus = null
+        availableQualities = listOf(VideoQualityOption.AUTO)
+        selectedQualityId = VideoQualityOption.AUTO.id
+        exoPlayer.trackSelectionParameters = exoPlayer.trackSelectionParameters
+            .buildUpon()
+            .clearOverridesOfType(C.TRACK_TYPE_VIDEO)
+            .build()
         val mediaItem = MediaItem.fromUri(channel.streamUrl)
         exoPlayer.setMediaItem(mediaItem)
         exoPlayer.prepare()
@@ -438,7 +508,7 @@ fun PlayerScreen(
                 factory = { ctx ->
                     PlayerView(ctx).apply {
                         useController = false
-                        resizeMode = AspectRatioFrameLayout.RESIZE_MODE_FIT
+                        resizeMode = resizeOption.mode
                         subtitleView?.visibility = View.GONE
                         player = exoPlayer
                     }
@@ -446,6 +516,9 @@ fun PlayerScreen(
                 update = { view ->
                     if (view.player !== exoPlayer) {
                         view.player = exoPlayer
+                    }
+                    if (view.resizeMode != resizeOption.mode) {
+                        view.resizeMode = resizeOption.mode
                     }
                     // Sembunyikan subtitle bawaan agar tidak tumpang tindih dengan overlay terjemahan ID
                     if (view.subtitleView?.visibility != View.GONE) {
@@ -455,12 +528,21 @@ fun PlayerScreen(
                 modifier = Modifier.fillMaxSize()
             )
 
-            // Watermark teks halus di kiri atas saat menonton (tidak menghalangi sentuhan/kontrol)
+            // Watermark teks halus merah-putih di kiri atas saat menonton (tidak menghalangi sentuhan/kontrol)
             if (!showControls && errorMessage == null) {
+                val watermarkBrush = Brush.linearGradient(
+                    colors = listOf(
+                        Color.White.copy(alpha = 0.60f),
+                        Color(0xFFEF4444).copy(alpha = 0.60f),
+                        Color.White.copy(alpha = 0.60f)
+                    ),
+                    start = Offset(watermarkShift, 0f),
+                    end = Offset(watermarkShift + 110f, 16f)
+                )
                 Text(
                     text = "FEBRI TV",
                     style = TextStyle(
-                        color = Color.White.copy(alpha = 0.58f),
+                        brush = watermarkBrush,
                         fontSize = 12.sp,
                         fontStyle = FontStyle.Italic,
                         fontWeight = FontWeight.SemiBold,
@@ -625,6 +707,13 @@ fun PlayerScreen(
                                 maxLines = 1
                             )
                         }
+                        IconButton(onClick = { showQualitySheet = true }) {
+                            Icon(
+                                imageVector = Icons.Rounded.HighQuality,
+                                contentDescription = "Kualitas video & ukuran layar",
+                                tint = if (selectedQualityId != VideoQualityOption.AUTO.id) FebriPurple else Color.White
+                            )
+                        }
                         IconButton(onClick = { autoSubtitleEnabled = !autoSubtitleEnabled }) {
                             Icon(
                                 imageVector = if (autoSubtitleEnabled) {
@@ -739,6 +828,21 @@ fun PlayerScreen(
                             ),
                             modifier = Modifier.weight(1f)
                         )
+                        TextButton(
+                            onClick = {
+                                val nextIdx = (VideoResizeOption.entries.indexOf(resizeOption) + 1) %
+                                    VideoResizeOption.entries.size
+                                resizeOptionName = VideoResizeOption.entries[nextIdx].name
+                            }
+                        ) {
+                            Text(
+                                text = resizeOption.label,
+                                color = Color.White,
+                                fontSize = 12.sp,
+                                fontWeight = FontWeight.SemiBold,
+                                maxLines = 1
+                            )
+                        }
                         IconButton(onClick = { isLandscape = !isLandscape }) {
                             Icon(
                                 imageVector = Icons.Rounded.ScreenRotation,
@@ -973,6 +1077,123 @@ fun PlayerScreen(
             }
             Spacer(modifier = Modifier.height(16.dp))
         }
+    }
+
+    if (showQualitySheet) {
+        val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+        ModalBottomSheet(
+            onDismissRequest = { showQualitySheet = false },
+            sheetState = sheetState,
+            containerColor = MaterialTheme.colorScheme.surface
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp)
+                    .padding(bottom = 24.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                Text(
+                    text = "Ukuran Layar",
+                    style = MaterialTheme.typography.titleMedium,
+                    color = MaterialTheme.colorScheme.onSurface
+                )
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    VideoResizeOption.entries.forEach { option ->
+                        val selected = resizeOption == option
+                        FilterChip(
+                            selected = selected,
+                            onClick = { resizeOptionName = option.name },
+                            label = { Text(option.label) },
+                            shape = RoundedCornerShape(10.dp),
+                            colors = FilterChipDefaults.filterChipColors(
+                                selectedContainerColor = MaterialTheme.colorScheme.primary,
+                                selectedLabelColor = MaterialTheme.colorScheme.onPrimary
+                            )
+                        )
+                    }
+                }
+
+                HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.4f))
+
+                Text(
+                    text = "Kualitas Video",
+                    style = MaterialTheme.typography.titleMedium,
+                    color = MaterialTheme.colorScheme.onSurface
+                )
+
+                val nonAutoCount = availableQualities.count { !it.isAuto }
+                if (nonAutoCount <= 1) {
+                    Text(
+                        text = if (nonAutoCount == 1) {
+                            "Stream ini hanya menyediakan 1 resolusi video (${availableQualities.last().label})."
+                        } else {
+                            "Stream ini tidak mencantumkan daftar resolusi terpisah; mode Otomatis aktif."
+                        },
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+
+                availableQualities.forEach { option ->
+                    val selected = selectedQualityId == option.id
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(10.dp))
+                            .clickable {
+                                selectedQualityId = option.id
+                                val builder = exoPlayer.trackSelectionParameters.buildUpon()
+                                    .clearOverridesOfType(C.TRACK_TYPE_VIDEO)
+                                if (!option.isAuto && option.override != null) {
+                                    builder.setOverrideForType(option.override)
+                                }
+                                exoPlayer.trackSelectionParameters = builder.build()
+                                showQualitySheet = false
+                            }
+                            .padding(vertical = 4.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        RadioButton(
+                            selected = selected,
+                            onClick = null
+                        )
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Text(
+                            text = if (option.isAuto) "Otomatis (Adaptif)" else option.label,
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+private enum class VideoResizeOption(val label: String, val mode: Int) {
+    FIT("Fit", AspectRatioFrameLayout.RESIZE_MODE_FIT),
+    FILL("Full", AspectRatioFrameLayout.RESIZE_MODE_FILL),
+    ZOOM("Zoom", AspectRatioFrameLayout.RESIZE_MODE_ZOOM)
+}
+
+private data class VideoQualityOption(
+    val id: String,
+    val label: String,
+    val height: Int,
+    val bitrate: Int,
+    val override: TrackSelectionOverride? = null,
+    val isAuto: Boolean = false
+) {
+    companion object {
+        val AUTO = VideoQualityOption(
+            id = "auto",
+            label = "Otomatis",
+            height = 0,
+            bitrate = 0,
+            override = null,
+            isAuto = true
+        )
     }
 }
 

@@ -6,6 +6,8 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.Crossfade
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -30,6 +32,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -39,6 +42,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.febri.tv.data.model.PlaylistMeta
 import com.febri.tv.ui.components.ImportEpgDialog
 import com.febri.tv.ui.components.ImportPlaylistDialog
+import com.febri.tv.ui.components.SplashIntroOverlay
 import com.febri.tv.ui.navigation.BottomNavTab
 import com.febri.tv.ui.screens.CategoriesScreen
 import com.febri.tv.ui.screens.FavoritesScreen
@@ -66,6 +70,7 @@ private fun FebriTvRoot(vm: MainViewModel = viewModel()) {
     var showImportPlaylistDialog by remember { mutableStateOf(false) }
     var showEpgDialog by remember { mutableStateOf(false) }
     var pendingExportPlaylist by remember { mutableStateOf<PlaylistMeta?>(null) }
+    var showSplashIntro by rememberSaveable { mutableStateOf(true) }
 
     // Storage Access Framework: pilih file M3U/M3U8 lokal
     val openPlaylistLauncher = rememberLauncherForActivityResult(
@@ -244,6 +249,15 @@ private fun FebriTvRoot(vm: MainViewModel = viewModel()) {
                         }
                     }
                 }
+            }
+
+            // Animasi pembuka FEBRI TV merah-putih halus saat aplikasi pertama dibuka
+            androidx.compose.animation.AnimatedVisibility(
+                visible = showSplashIntro,
+                exit = fadeOut(animationSpec = tween(durationMillis = 500)),
+                modifier = Modifier.fillMaxSize()
+            ) {
+                SplashIntroOverlay(onFinished = { showSplashIntro = false })
             }
         }
 

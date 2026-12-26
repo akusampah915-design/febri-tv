@@ -1,7 +1,7 @@
 {
-  "fileCount": 60,
-  "totalLines": 5551,
-  "zipBytes": 544099,
+  "fileCount": 61,
+  "totalLines": 5947,
+  "zipBytes": 547896,
   "files": [
     {
       "path": ".gitignore",
@@ -70,8 +70,8 @@
     },
     {
       "path": "app/src/main/java/com/febri/tv/MainActivity.kt",
-      "size": 13096,
-      "lines": 273
+      "size": 13787,
+      "lines": 287
     },
     {
       "path": "app/src/main/java/com/febri/tv/data/local/LocalStorage.kt",
@@ -124,6 +124,11 @@
       "lines": 208
     },
     {
+      "path": "app/src/main/java/com/febri/tv/ui/components/SplashIntroOverlay.kt",
+      "size": 5760,
+      "lines": 161
+    },
+    {
       "path": "app/src/main/java/com/febri/tv/ui/navigation/Screen.kt",
       "size": 701,
       "lines": 19
@@ -145,8 +150,8 @@
     },
     {
       "path": "app/src/main/java/com/febri/tv/ui/screens/PlayerScreen.kt",
-      "size": 46197,
-      "lines": 1025
+      "size": 56654,
+      "lines": 1246
     },
     {
       "path": "app/src/main/java/com/febri/tv/ui/screens/SettingsScreen.kt",
