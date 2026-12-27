@@ -44,14 +44,14 @@ fun ImportPlaylistDialog(
         shape = RoundedCornerShape(20.dp),
         title = {
             Text(
-                text = "Tambah Playlist M3U",
+                text = "Tambah Playlist TV",
                 style = MaterialTheme.typography.headlineSmall
             )
         },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Text(
-                    text = "Masukkan URL playlist M3U/M3U8 milik Anda atau pilih file dari penyimpanan perangkat. Playlist disimpan lokal dan tidak dikirim ke pihak ketiga.",
+                    text = "Masukkan URL playlist M3U/M3U8/JSON atau impor dari perangkat. Daftar channel tersimpan aman secara lokal.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -70,7 +70,7 @@ fun ImportPlaylistDialog(
                         playlistUrl = it
                         urlError = null
                     },
-                    label = { Text("URL playlist (.m3u / .m3u8)") },
+                    label = { Text("URL playlist (.m3u / .m3u8 / .json)") },
                     placeholder = { Text("https://contoh.id/playlist.m3u") },
                     isError = urlError != null,
                     supportingText = urlError?.let { err -> { Text(err) } },
@@ -97,7 +97,7 @@ fun ImportPlaylistDialog(
                 ) {
                     Icon(imageVector = Icons.Rounded.FolderOpen, contentDescription = null)
                     Spacer(modifier = Modifier.width(8.dp))
-                    Text("Pilih File M3U Lokal")
+                    Text("Pilih File M3U / JSON Lokal")
                 }
             }
         },

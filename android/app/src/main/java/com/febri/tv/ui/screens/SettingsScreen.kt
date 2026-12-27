@@ -85,7 +85,7 @@ fun SettingsScreen(
 
         // Pengaturan Playlist
         item(key = "playlist_actions") {
-            SettingsSection(title = "Playlist M3U / M3U8") {
+            SettingsSection(title = "Playlist M3U / M3U8 / JSON") {
                 Text(
                     text = "${state.playlists.size} playlist tersimpan · ${state.channels.size} total channel",
                     style = MaterialTheme.typography.bodySmall,
@@ -401,9 +401,9 @@ private fun PlaylistItemCard(
                         overflow = TextOverflow.Ellipsis
                     )
                     val sourceLabel = if (playlist.sourceType == PlaylistSourceType.URL) {
-                        playlist.sourceUrl.orEmpty()
+                        "Daftar online"
                     } else {
-                        "File lokal Android"
+                        "Daftar tersimpan"
                     }
                     Text(
                         text = sourceLabel,

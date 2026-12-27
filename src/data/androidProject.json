@@ -1,22 +1,52 @@
 {
-  "fileCount": 62,
-  "totalLines": 6078,
-  "zipBytes": 323077,
+  "fileCount": 63,
+  "totalLines": 7490,
+  "zipBytes": 334199,
   "files": [
-    {
-      "path": ".github/workflows/build-apk.yml",
-      "size": 2462,
-      "lines": 76
-    },
     {
       "path": ".gitignore",
       "size": 126,
-      "lines": 12
+      "lines": 0
     },
     {
       "path": "README.md",
       "size": 3358,
       "lines": 50
+    },
+    {
+      "path": "build.gradle.kts",
+      "size": 170,
+      "lines": 5
+    },
+    {
+      "path": "gradle.properties",
+      "size": 191,
+      "lines": 5
+    },
+    {
+      "path": "gradlew",
+      "size": 1481,
+      "lines": 56
+    },
+    {
+      "path": "gradlew.bat",
+      "size": 1216,
+      "lines": 49
+    },
+    {
+      "path": "local.properties.example",
+      "size": 324,
+      "lines": 0
+    },
+    {
+      "path": "settings.gradle.kts",
+      "size": 532,
+      "lines": 24
+    },
+    {
+      "path": ".github/workflows/build-apk.yml",
+      "size": 2462,
+      "lines": 76
     },
     {
       "path": "app/build.gradle.kts",
@@ -40,8 +70,8 @@
     },
     {
       "path": "app/src/main/java/com/febri/tv/MainActivity.kt",
-      "size": 13780,
-      "lines": 287
+      "size": 15877,
+      "lines": 328
     },
     {
       "path": "app/src/main/java/com/febri/tv/data/local/LocalStorage.kt",
@@ -50,8 +80,8 @@
     },
     {
       "path": "app/src/main/java/com/febri/tv/data/model/Models.kt",
-      "size": 1963,
-      "lines": 87
+      "size": 1999,
+      "lines": 88
     },
     {
       "path": "app/src/main/java/com/febri/tv/data/network/ConnectivityObserver.kt",
@@ -70,8 +100,8 @@
     },
     {
       "path": "app/src/main/java/com/febri/tv/data/parser/M3uParser.kt",
-      "size": 8038,
-      "lines": 201
+      "size": 12108,
+      "lines": 291
     },
     {
       "path": "app/src/main/java/com/febri/tv/data/parser/XmltvParser.kt",
@@ -85,12 +115,12 @@
     },
     {
       "path": "app/src/main/java/com/febri/tv/ui/components/ChannelCard.kt",
-      "size": 8809,
-      "lines": 235
+      "size": 13631,
+      "lines": 362
     },
     {
       "path": "app/src/main/java/com/febri/tv/ui/components/PlaylistDialogs.kt",
-      "size": 7937,
+      "size": 7913,
       "lines": 208
     },
     {
@@ -104,13 +134,18 @@
       "lines": 122
     },
     {
+      "path": "app/src/main/java/com/febri/tv/ui/components/TopInlinePlayer.kt",
+      "size": 45397,
+      "lines": 1021
+    },
+    {
       "path": "app/src/main/java/com/febri/tv/ui/navigation/Screen.kt",
       "size": 701,
       "lines": 19
     },
     {
       "path": "app/src/main/java/com/febri/tv/ui/screens/CategoriesScreen.kt",
-      "size": 8424,
+      "size": 8528,
       "lines": 192
     },
     {
@@ -120,8 +155,8 @@
     },
     {
       "path": "app/src/main/java/com/febri/tv/ui/screens/HomeScreen.kt",
-      "size": 19108,
-      "lines": 441
+      "size": 24837,
+      "lines": 559
     },
     {
       "path": "app/src/main/java/com/febri/tv/ui/screens/PlayerScreen.kt",
@@ -130,13 +165,13 @@
     },
     {
       "path": "app/src/main/java/com/febri/tv/ui/screens/SettingsScreen.kt",
-      "size": 18001,
+      "size": 17993,
       "lines": 445
     },
     {
       "path": "app/src/main/java/com/febri/tv/ui/state/MainViewModel.kt",
-      "size": 27438,
-      "lines": 671
+      "size": 27684,
+      "lines": 678
     },
     {
       "path": "app/src/main/java/com/febri/tv/ui/theme/Color.kt",
@@ -155,8 +190,8 @@
     },
     {
       "path": "app/src/main/java/com/febri/tv/util/Formatters.kt",
-      "size": 2723,
-      "lines": 67
+      "size": 3470,
+      "lines": 92
     },
     {
       "path": "app/src/main/res/drawable/ic_yana_tv_logo.xml",
@@ -274,11 +309,6 @@
       "lines": 11
     },
     {
-      "path": "build.gradle.kts",
-      "size": 170,
-      "lines": 5
-    },
-    {
       "path": "gradle/libs.versions.toml",
       "size": 3084,
       "lines": 47
@@ -287,31 +317,6 @@
       "path": "gradle/wrapper/gradle-wrapper.properties",
       "size": 250,
       "lines": 7
-    },
-    {
-      "path": "gradle.properties",
-      "size": 191,
-      "lines": 5
-    },
-    {
-      "path": "gradlew",
-      "size": 1481,
-      "lines": 56
-    },
-    {
-      "path": "gradlew.bat",
-      "size": 1216,
-      "lines": 49
-    },
-    {
-      "path": "local.properties.example",
-      "size": 324,
-      "lines": 6
-    },
-    {
-      "path": "settings.gradle.kts",
-      "size": 532,
-      "lines": 24
     }
   ]
 }

@@ -67,6 +67,7 @@ private fun FebriTvRoot(vm: MainViewModel = viewModel()) {
     val snackbarHostState = remember { SnackbarHostState() }
 
     var currentTab by remember { mutableStateOf(BottomNavTab.HOME) }
+    var isPlayerFullscreen by remember { mutableStateOf(false) }
     var showImportPlaylistDialog by remember { mutableStateOf(false) }
     var showEpgDialog by remember { mutableStateOf(false) }
     var pendingExportPlaylist by remember { mutableStateOf<PlaylistMeta?>(null) }
@@ -106,7 +107,7 @@ private fun FebriTvRoot(vm: MainViewModel = viewModel()) {
     FebriTvTheme(themeMode = state.settings.themeMode) {
         Box(modifier = Modifier.fillMaxSize()) {
             val activeChannel = state.activeChannel
-            if (activeChannel != null) {
+            if (activeChannel != null && isPlayerFullscreen) {
                 PlayerScreen(
                     channel = activeChannel,
                     allChannels = state.filteredChannels.ifEmpty { state.channels },
@@ -114,11 +115,11 @@ private fun FebriTvRoot(vm: MainViewModel = viewModel()) {
                     epgNowNext = vm.getNowNext(activeChannel),
                     getNowNext = { vm.getNowNext(it) },
                     favoriteIds = state.favoriteIds,
-                    openInLandscape = state.settings.openPlayerInLandscape,
+                    openInLandscape = true,
                     showEpgInfo = state.settings.showEpgInPlayer,
                     lowBufferMode = state.settings.lowBufferMode,
                     isConnected = state.isConnected,
-                    onBack = { vm.closePlayer() },
+                    onBack = { isPlayerFullscreen = false },
                     onToggleFavorite = { vm.toggleFavorite(it) },
                     onSelectChannel = { vm.openChannel(it) },
                     onPreviousChannel = { vm.switchToAdjacentChannel(-1) },
@@ -167,15 +168,29 @@ private fun FebriTvRoot(vm: MainViewModel = viewModel()) {
                         when (tab) {
                             BottomNavTab.HOME -> HomeScreen(
                                 state = state,
-                                getNowNext = { vm.getNowNext(it) },
+                                isPausedForFullscreen = isPlayerFullscreen,
                                 onSearchChange = { vm.setSearchQuery(it) },
                                 onSelectCategory = { vm.selectCategory(it) },
-                                onOpenChannel = { vm.openChannel(it) },
+                                onSelectChannelInline = { vm.openChannel(it) },
+                                onEnterFullscreen = {
+                                    if (state.activeChannel != null) {
+                                        isPlayerFullscreen = true
+                                    }
+                                },
+                                onPreviousChannel = { vm.switchToAdjacentChannel(-1) },
+                                onNextChannel = { vm.switchToAdjacentChannel(1) },
                                 onToggleFavorite = { vm.toggleFavorite(it) },
+                                onRefreshPlaylists = { vm.refreshAllPlaylists() },
                                 onOpenImportDialog = { showImportPlaylistDialog = true },
                                 onPickLocalFile = {
                                     openPlaylistLauncher.launch(
-                                        arrayOf("audio/x-mpegurl", "application/vnd.apple.mpegurl", "text/plain", "*/*")
+                                        arrayOf(
+                                            "audio/x-mpegurl",
+                                            "application/vnd.apple.mpegurl",
+                                            "application/json",
+                                            "text/plain",
+                                            "*/*"
+                                        )
                                     )
                                 }
                             )
@@ -183,14 +198,28 @@ private fun FebriTvRoot(vm: MainViewModel = viewModel()) {
                             BottomNavTab.CATEGORIES -> CategoriesScreen(
                                 state = state,
                                 getNowNext = { vm.getNowNext(it) },
-                                onOpenChannel = { vm.openChannel(it) },
+                                onOpenChannel = { ch ->
+                                    vm.openChannel(ch)
+                                    if (state.settings.openPlayerInLandscape) {
+                                        isPlayerFullscreen = true
+                                    } else {
+                                        currentTab = BottomNavTab.HOME
+                                    }
+                                },
                                 onToggleFavorite = { vm.toggleFavorite(it) }
                             )
 
                             BottomNavTab.FAVORITES -> FavoritesScreen(
                                 state = state,
                                 getNowNext = { vm.getNowNext(it) },
-                                onOpenChannel = { vm.openChannel(it) },
+                                onOpenChannel = { ch ->
+                                    vm.openChannel(ch)
+                                    if (state.settings.openPlayerInLandscape) {
+                                        isPlayerFullscreen = true
+                                    } else {
+                                        currentTab = BottomNavTab.HOME
+                                    }
+                                },
                                 onToggleFavorite = { vm.toggleFavorite(it) },
                                 onClearFavorites = { vm.clearFavorites() },
                                 onClearHistory = { vm.clearHistory() }
@@ -201,7 +230,13 @@ private fun FebriTvRoot(vm: MainViewModel = viewModel()) {
                                 onOpenImportPlaylist = { showImportPlaylistDialog = true },
                                 onPickLocalFile = {
                                     openPlaylistLauncher.launch(
-                                        arrayOf("audio/x-mpegurl", "application/vnd.apple.mpegurl", "text/plain", "*/*")
+                                        arrayOf(
+                                            "audio/x-mpegurl",
+                                            "application/vnd.apple.mpegurl",
+                                            "application/json",
+                                            "text/plain",
+                                            "*/*"
+                                        )
                                     )
                                 },
                                 onRefreshAll = { vm.refreshAllPlaylists() },
@@ -267,7 +302,13 @@ private fun FebriTvRoot(vm: MainViewModel = viewModel()) {
                 onImportUrl = { name, url, epg -> vm.importPlaylistFromUrl(name, url, epg) },
                 onPickLocalFile = {
                     openPlaylistLauncher.launch(
-                        arrayOf("audio/x-mpegurl", "application/vnd.apple.mpegurl", "text/plain", "*/*")
+                        arrayOf(
+                            "audio/x-mpegurl",
+                            "application/vnd.apple.mpegurl",
+                            "application/json",
+                            "text/plain",
+                            "*/*"
+                        )
                     )
                 }
             )

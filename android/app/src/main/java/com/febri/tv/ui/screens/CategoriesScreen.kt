@@ -80,7 +80,7 @@ fun CategoriesScreen(
                 modifier = Modifier.fillMaxSize()
             ) {
                 items(categories, key = { it }) { category ->
-                    val count = state.channels.count { Formatters.matchesCategory(it, category) }
+                    val count = state.channels.count { Formatters.matchesCategory(it, category, state.favoriteIds) }
                     Surface(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -105,7 +105,7 @@ fun CategoriesScreen(
                             verticalArrangement = Arrangement.SpaceBetween
                         ) {
                             Text(
-                                text = category,
+                                text = Formatters.displayCategoryLabel(category),
                                 style = MaterialTheme.typography.titleMedium,
                                 color = MaterialTheme.colorScheme.onSurface,
                                 maxLines = 2,
@@ -126,7 +126,7 @@ fun CategoriesScreen(
             }
         } else {
             val selected = activeCategory ?: "Semua"
-            val list = state.channels.filter { Formatters.matchesCategory(it, selected) }
+            val list = state.channels.filter { Formatters.matchesCategory(it, selected, state.favoriteIds) }
 
             Row(
                 modifier = Modifier
@@ -142,7 +142,7 @@ fun CategoriesScreen(
                 }
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = selected,
+                        text = Formatters.displayCategoryLabel(selected),
                         style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold),
                         color = MaterialTheme.colorScheme.onBackground
                     )

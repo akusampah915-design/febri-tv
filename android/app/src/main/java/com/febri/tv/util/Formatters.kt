@@ -29,39 +29,64 @@ object Formatters {
     }
 
     /**
-     * Mencocokkan group-title dari playlist ke kategori standar bila relevan,
-     * atau mempertahankan nama group-title asli jika tidak cocok.
+     * Mempertahankan nama group-title / wilayah asli dari playlist agar dropdown
+     * kategori (mis. INDONESIA, EVENT, SPORTS, KIDS, MOVIES, MUSIC, MALAYSIA) akurat.
      */
     fun normalizeCategory(rawGroup: String): String {
         val g = rawGroup.trim()
         if (g.isEmpty()) return "Lainnya"
-        val lower = g.lowercase(Locale.ROOT)
+        return g
+    }
+
+    fun displayCategoryLabel(category: String): String {
         return when {
-            lower.contains("nasional") || lower.contains("national") || lower == "indonesia" ->
-                DefaultCategories.NATIONAL
-            lower.contains("berita") || lower.contains("news") ->
-                DefaultCategories.NEWS
-            lower.contains("hiburan") || lower.contains("entertain") || lower.contains("drama") || lower.contains("musik") || lower.contains("music") ->
-                DefaultCategories.ENTERTAINMENT
-            lower.contains("olahraga") || lower.contains("sport") || lower.contains("bola") || lower.contains("soccer") ->
-                DefaultCategories.SPORTS
-            lower.contains("anak") || lower.contains("kids") || lower.contains("kartun") || lower.contains("cartoon") ->
-                DefaultCategories.KIDS
-            else -> g
+            category.equals(DefaultCategories.FAVORITES, ignoreCase = true) -> "FAVORIT"
+            category.equals(DefaultCategories.ALL, ignoreCase = true) -> "SEMUA"
+            else -> category.uppercase(Locale.ROOT)
         }
     }
 
     fun buildCategoryList(channels: List<Channel>): List<String> {
         val dynamicGroups = channels
             .map { normalizeCategory(it.groupTitle) }
-            .filter { it !in DefaultCategories.FIXED_ORDER }
-            .distinct()
-            .sorted()
-        return DefaultCategories.FIXED_ORDER + dynamicGroups
+            .distinctBy { it.lowercase(Locale.ROOT) }
+            .sortedBy { it.uppercase(Locale.ROOT) }
+        return listOf(DefaultCategories.FAVORITES, DefaultCategories.ALL) + dynamicGroups
     }
 
-    fun matchesCategory(channel: Channel, selectedCategory: String): Boolean {
-        if (selectedCategory == DefaultCategories.ALL) return true
-        return normalizeCategory(channel.groupTitle) == selectedCategory
+    fun buildCategoryCounts(
+        channels: List<Channel>,
+        favoriteIds: Set<String>
+    ): List<Pair<String, Int>> {
+        val favCount = channels.count { it.id in favoriteIds }
+        val grouped = channels.groupBy { normalizeCategory(it.groupTitle).uppercase(Locale.ROOT) }
+        val dynamicPairs = grouped.entries
+            .map { (key, list) ->
+                val canonical = list.first().groupTitle.trim().ifBlank { "Lainnya" }
+                canonical to list.size
+            }
+            .sortedBy { it.first.uppercase(Locale.ROOT) }
+            .filterNot { (name, _) ->
+                name.equals(DefaultCategories.FAVORITES, ignoreCase = true) ||
+                    name.equals(DefaultCategories.ALL, ignoreCase = true)
+            }
+        return listOf(
+            DefaultCategories.FAVORITES to favCount,
+            DefaultCategories.ALL to channels.size
+        ) + dynamicPairs
+    }
+
+    fun matchesCategory(
+        channel: Channel,
+        selectedCategory: String,
+        favoriteIds: Set<String> = emptySet()
+    ): Boolean {
+        return when {
+            selectedCategory.equals(DefaultCategories.ALL, ignoreCase = true) -> true
+            selectedCategory.equals(DefaultCategories.FAVORITES, ignoreCase = true) ->
+                channel.id in favoriteIds
+            else -> normalizeCategory(channel.groupTitle)
+                .equals(selectedCategory.trim(), ignoreCase = true)
+        }
     }
 }

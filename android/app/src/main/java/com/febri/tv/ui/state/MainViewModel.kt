@@ -57,11 +57,14 @@ data class MainUiState(
     val categories: List<String>
         get() = Formatters.buildCategoryList(channels)
 
+    val categoryCounts: List<Pair<String, Int>>
+        get() = Formatters.buildCategoryCounts(channels, favoriteIds)
+
     val filteredChannels: List<Channel>
         get() {
             val query = searchQuery.trim().lowercase(Locale.ROOT)
             return channels.filter { ch ->
-                val catOk = Formatters.matchesCategory(ch, selectedCategory)
+                val catOk = Formatters.matchesCategory(ch, selectedCategory, favoriteIds)
                 val queryOk = query.isEmpty() ||
                     ch.displayName.lowercase(Locale.ROOT).contains(query) ||
                     ch.groupTitle.lowercase(Locale.ROOT).contains(query) ||
@@ -186,9 +189,13 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     fun switchToAdjacentChannel(step: Int) {
         val list = _state.value.filteredChannels.ifEmpty { _state.value.channels }
         if (list.isEmpty()) return
-        val currentId = _state.value.activeChannelId ?: return
-        val idx = list.indexOfFirst { it.id == currentId }
-        val nextIdx = if (idx < 0) 0 else (idx + step + list.size) % list.size
+        val currentId = _state.value.activeChannelId
+        val idx = if (currentId == null) -1 else list.indexOfFirst { it.id == currentId }
+        val nextIdx = when {
+            idx < 0 && step >= 0 -> 0
+            idx < 0 -> list.lastIndex
+            else -> (idx + step + list.size) % list.size
+        }
         openChannel(list[nextIdx])
     }
 

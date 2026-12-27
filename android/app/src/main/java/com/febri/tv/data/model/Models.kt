@@ -69,6 +69,7 @@ data class M3uParseResult(
 )
 
 object DefaultCategories {
+    const val FAVORITES = "FAVORIT"
     const val ALL = "Semua"
     const val NATIONAL = "Nasional"
     const val NEWS = "Berita"
