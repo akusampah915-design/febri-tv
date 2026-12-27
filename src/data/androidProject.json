@@ -1,7 +1,7 @@
 {
   "fileCount": 63,
-  "totalLines": 7490,
-  "zipBytes": 334199,
+  "totalLines": 7487,
+  "zipBytes": 334184,
   "files": [
     {
       "path": ".gitignore",
@@ -115,8 +115,8 @@
     },
     {
       "path": "app/src/main/java/com/febri/tv/ui/components/ChannelCard.kt",
-      "size": 13631,
-      "lines": 362
+      "size": 13492,
+      "lines": 359
     },
     {
       "path": "app/src/main/java/com/febri/tv/ui/components/PlaylistDialogs.kt",

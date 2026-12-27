@@ -294,16 +294,13 @@ fun ChannelGridCard(
                 ) {
                     when (painter.state) {
                         is AsyncImagePainter.State.Success -> {
-                            Box(
+                            SubcomposeAsyncImageContent(
                                 modifier = Modifier
                                     .fillMaxSize()
                                     .clip(RoundedCornerShape(8.dp))
                                     .background(Color(0xFFF4F4F5))
-                                    .padding(4.dp),
-                                contentAlignment = Alignment.Center
-                            ) {
-                                SubcomposeAsyncImageContent()
-                            }
+                                    .padding(4.dp)
+                            )
                         }
                         else -> {
                             Text(
